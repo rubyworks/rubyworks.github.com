@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Rubyworks</title>
 <meta name="description" content="Open-source Ruby gems: Facets, ANSI, Hashery, QED, Rubytest and more.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 4h14l7 8-14 17L2 12z' fill='%23c0143c'/%3E%3Cpath d='M9 4h14l-3 8h-8z' fill='%23fff' fill-opacity='.42'/%3E%3Cpath d='M2 12l7-8 3 8z' fill='%23fff' fill-opacity='.24'/%3E%3Cpath d='M23 4l7 8H20z' fill='%23fff' fill-opacity='.14'/%3E%3Cpath d='M2 12h10l4 17z' fill='%23fff' fill-opacity='.1'/%3E%3Cpath d='M20 12h10L16 29z' fill='%23000' fill-opacity='.22'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 4h14l7 8-14 17L2 12z' fill='%23f2496b'/%3E%3Cpath d='M9 4h14l-3 8h-8z' fill='%23fff' fill-opacity='.42'/%3E%3Cpath d='M2 12l7-8 3 8z' fill='%23fff' fill-opacity='.24'/%3E%3Cpath d='M23 4l7 8H20z' fill='%23fff' fill-opacity='.14'/%3E%3Cpath d='M2 12h10l4 17z' fill='%23fff' fill-opacity='.1'/%3E%3Cpath d='M20 12h10L16 29z' fill='%23000' fill-opacity='.22'/%3E%3C/svg%3E">
 <style>
 @font-face {
   font-family: "Schibsted Grotesk";
@@ -15,12 +15,12 @@
 }
 
 :root {
-  --ground: #f3f2f7;
-  --card: #ffffff;
-  --edge: #dfdce7;
-  --ink: #1d1823;
-  --quiet: #5d566b;
-  --ruby: #b0123f;
+  --ground: #111015;
+  --card: #1b1a21;
+  --edge: #2e2c37;
+  --ink: #f6f4f9;
+  --quiet: #aaa5b6;
+  --ruby: #f2496b;
 }
 
 * { box-sizing: border-box; }
@@ -154,12 +154,12 @@ h3 a:hover { color: var(--stone); text-decoration: underline; }
 .card p code { color: var(--ink); }
 
 .qr { flex: none; display: block; line-height: 0; }
-.qr img { display: block; width: 4.25rem; height: 4.25rem; }
+.qr img { display: block; width: 4.25rem; height: 4.25rem; border-radius: 4px; }
 
 .install {
   display: block;
   margin: 1rem 0 0;
-  color: var(--ruby);
+  color: var(--stone);
   font-weight: 700;
   overflow-wrap: anywhere;
   user-select: all;
@@ -178,12 +178,14 @@ footer {
 }
 
 footer p { margin: 0 0 0.5rem; }
+footer a { color: var(--ink); }
+footer a:hover { color: var(--ruby); }
 </style>
 </head>
 <body>
 
 <header>
-  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#c0143c"/><path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/><path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/><path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/><path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/><path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/></svg>
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#f2496b"/><path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/><path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/><path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/><path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/><path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/></svg>
   <h1>Rubyworks</h1>
   <p class="about">This page is gone. The site is now a single page of gems; the blog and project pages that were here until 2011 are in the site's history.</p>
   <p class="about"><a href="/">See the gems</a></p>

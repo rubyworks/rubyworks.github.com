@@ -12,7 +12,8 @@ require "fileutils"
 
 ROOT   = __dir__
 GROUPS = YAML.load_file(File.join(ROOT, "gems.yml"))
-INK    = "1d1823"
+INK    = "111015"  # QR codes: dark modules on a light tile, so every
+PAPER  = "f6f4f9"  # scanner can read them on the dark page
 
 def h(text)
   CGI.escapeHTML(text)
@@ -48,18 +49,18 @@ ICONS = {
 
 def qr(name, url)
   file = File.join(ROOT, "qr", "#{name}.svg")
-  ok = system("qrencode", "-t", "SVG", "--svg-path", "-l", "L", "-m", "0", "-s", "4",
-              "--foreground=#{INK}", "--background=ffffff", "-o", file, url)
+  ok = system("qrencode", "-t", "SVG", "--svg-path", "-l", "L", "-m", "2", "-s", "4",
+              "--foreground=#{INK}", "--background=#{PAPER}", "-o", file, url)
   abort "qrencode failed for #{name}" unless ok
 end
 
 # Each group's colour. The names are the `stone` values in gems.yml.
 STONES = {
-  "ruby"     => "#c0143c",
-  "sapphire" => "#1f4fc9",
-  "emerald"  => "#0b8457",
-  "amethyst" => "#7b36c2",
-  "topaz"    => "#c8580c"
+  "ruby"     => "#f2496b",
+  "sapphire" => "#5b8cff",
+  "emerald"  => "#2fbf84",
+  "amethyst" => "#a978f0",
+  "topaz"    => "#f58a3d"
 }
 
 # A cut gem: the colour, with lighter crown facets and a darker pavilion.
@@ -85,12 +86,12 @@ STYLE = <<~CSS
   }
 
   :root {
-    --ground: #f3f2f7;
-    --card: #ffffff;
-    --edge: #dfdce7;
-    --ink: #1d1823;
-    --quiet: #5d566b;
-    --ruby: #b0123f;
+    --ground: #111015;
+    --card: #1b1a21;
+    --edge: #2e2c37;
+    --ink: #f6f4f9;
+    --quiet: #aaa5b6;
+    --ruby: #f2496b;
   }
 
   * { box-sizing: border-box; }
@@ -224,12 +225,12 @@ STYLE = <<~CSS
   .card p code { color: var(--ink); }
 
   .qr { flex: none; display: block; line-height: 0; }
-  .qr img { display: block; width: 4.25rem; height: 4.25rem; }
+  .qr img { display: block; width: 4.25rem; height: 4.25rem; border-radius: 4px; }
 
   .install {
     display: block;
     margin: 1rem 0 0;
-    color: var(--ruby);
+    color: var(--stone);
     font-weight: 700;
     overflow-wrap: anywhere;
     user-select: all;
@@ -248,6 +249,8 @@ STYLE = <<~CSS
   }
 
   footer p { margin: 0 0 0.5rem; }
+  footer a { color: var(--ink); }
+  footer a:hover { color: var(--ruby); }
 CSS
 
 MARK = gem(STONES["ruby"], "mark")
