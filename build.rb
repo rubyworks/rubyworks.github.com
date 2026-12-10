@@ -201,7 +201,7 @@ STYLE = <<~CSS
     font-size: 0.9rem;
   }
 
-  footer p { max-width: 40em; margin: 0 auto 0.5rem; }
+  footer p { margin: 0 0 0.5rem; }
 CSS
 
 MARK = <<~SVG.strip
