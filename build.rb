@@ -125,7 +125,7 @@ STYLE = <<~CSS
 
   header { padding: clamp(3rem, 8vw, 6rem) 0 clamp(1.5rem, 4vw, 3rem); }
 
-  .mark { width: 3.5rem; height: 3.5rem; }
+  .mark { width: 4.75rem; height: 4.75rem; }
 
   nav { padding: 0 0 clamp(1.5rem, 4vw, 3rem); }
 
