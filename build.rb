@@ -68,7 +68,6 @@ STYLE = <<~CSS
     --ink: #1d1823;
     --quiet: #5d566b;
     --ruby: #b0123f;
-    --chip: #f1eff6;
   }
 
   * { box-sizing: border-box; }
@@ -180,12 +179,9 @@ STYLE = <<~CSS
   .install {
     display: block;
     margin: 1rem 0 0;
-    padding: 0.5rem 0.7rem;
-    background: var(--chip);
-    border-radius: 6px;
-    color: var(--ink);
-    white-space: nowrap;
-    overflow-x: auto;
+    color: var(--ruby);
+    font-weight: 700;
+    overflow-wrap: anywhere;
     user-select: all;
   }
 
@@ -193,7 +189,7 @@ STYLE = <<~CSS
   .links a { display: block; color: var(--quiet); line-height: 0; }
   .links a:hover { color: var(--ruby); }
   .links svg { display: block; width: 1.4rem; height: 1.4rem; }
-  .links a:last-child svg { width: 1.8rem; height: 1.8rem; margin: -0.2rem; }
+  .links a:last-child svg { width: 1.56rem; height: 1.56rem; margin: -0.08rem; }
 
   footer {
     padding: 2rem 0 4rem;
