@@ -1,0 +1,55 @@
+# The gems on the front page, in the order shown. After editing, run:
+#
+#   ruby build.rb
+#
+- group: Core extensions and data
+  about: More methods for Ruby's own classes, and a few classes it doesn't have.
+  gems:
+    facets: Hundreds of extra methods for String, Array, Hash and the rest of the core, each loadable on its own.
+    hashery: "Hash-like classes: OpenCascade, LRUHash, Dictionary, IniHash and a dozen more."
+    pqueue: A priority queue in pure Ruby.
+    radix: Convert numbers to and from any base.
+    roman: Roman numerals as a class.
+    vanunits: "Units of measure as methods: `1.mile.to(km)`. Peter Vanbroekhoven's units system."
+    anise: Annotations for classes and methods.
+    platypus: Type casting, method overloading and pseudo-types.
+
+- group: Ways of writing Ruby
+  about: Experiments with the language itself.
+  gems:
+    cuts: Aspect-oriented programming with cuts, transparent subclasses that wrap a class's methods.
+    dci: Data, Context and Interaction, tried out in Ruby.
+    backload: Callbacks for when a file is loaded or required.
+    autoreload: Reloads libraries when their files change.
+    main_like_module: Gives the top-level object the module methods it lacks.
+
+- group: Testing
+  about: A test harness built from small parts that work together or alone.
+  gems:
+    rubytest: "The harness: anything that responds to `call` is a test."
+    spectrum: Test cases, specifications and features for Rubytest.
+    lemon: Unit tests arranged by class and method.
+    qed: "Documentation that runs: demos written in Markdown and checked as tests."
+    ae: "Assertions that read as expressions: `x.assert == y`."
+    assay: Assertions as classes.
+    brass: The bare assertion standard the other frameworks share.
+    be: Expectations in the `should be` style.
+    tapout: Reads TAP-Y and TAP-J test output and reports it in a format you choose.
+    minitap: TAP-Y and TAP-J output for Minitest.
+    rspec-ontap: TAP-Y and TAP-J output for RSpec.
+
+- group: Command line
+  about: For programs that run in a terminal.
+  gems:
+    ansi: ANSI colours, progress bars, tables and other terminal output.
+    clik: Command-line options in a few lines, with `Kernel#cli`.
+    executable: Turns any class into a command-line interface.
+    ratch: Shell-style batch scripts in Ruby.
+
+- group: Documentation and releases
+  about: Tools for looking after a project.
+  gems:
+    dnote: Collects TODO, FIXME and other developer notes from source code.
+    vclog: Writes changelogs and release histories from version control.
+    tomparse: A parser for TomDoc comments.
+    yard-tomdoc: TomDoc syntax for YARD.
