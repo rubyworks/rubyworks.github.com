@@ -4,248 +4,550 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rubyworks</title>
-<meta name="description" content="Open-source Ruby gems: Facets, ANSI, Hashery, QED, Rubytest and more, kept running on current Ruby.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 4h14l7 8-14 17L2 12z' fill='%23b3122f'/%3E%3Cpath d='M9 4l7 8 7-8M2 12h28M16 12v17' stroke='%23f9e7e1' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
+<meta name="description" content="Open-source Ruby gems: Facets, ANSI, Hashery, QED, Rubytest and more.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 4h14l7 8-14 17L2 12z' fill='%23b0123f'/%3E%3Cpath d='M9 4l7 8 7-8M2 12h28M16 12v17' stroke='%23f3f2f7' stroke-width='1.4' fill='none'/%3E%3C/svg%3E">
 <style>
 @font-face {
-  font-family: "Besley";
-  src: url("fonts/besley.woff2") format("woff2");
+  font-family: "Schibsted Grotesk";
+  src: url("/fonts/schibsted-grotesk.woff2") format("woff2");
   font-weight: 400 900;
   font-display: swap;
 }
 
 :root {
-  --garnet: #4a0c1c;
-  --seam: #6d2434;
-  --rose: #f9e7e1;
-  --blush: #e0b3ae;
-  --gilt: #f2c879;
+  --ground: #f3f2f7;
+  --card: #ffffff;
+  --edge: #dfdce7;
+  --ink: #1d1823;
+  --quiet: #5d566b;
+  --ruby: #b0123f;
+  --chip: #f1eff6;
 }
 
 * { box-sizing: border-box; }
 
 html {
-  background: var(--garnet);
-  color: var(--rose);
-  font-family: "Besley", Rockwell, "Roboto Slab", Georgia, serif;
-  font-size: 106.25%;
-  line-height: 1.6;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  margin: 0;
-  padding: 0 clamp(1.25rem, 5vw, 4.5rem);
+  margin: 0 auto;
+  max-width: 84rem;
+  padding: 0 1.25rem;
+  text-align: center;
 }
 
-a { color: inherit; }
-a:focus-visible {
-  outline: 2px solid var(--gilt);
+a { color: var(--ruby); text-underline-offset: 0.18em; }
+a:focus-visible, code[tabindex]:focus-visible {
+  outline: 2px solid var(--ruby);
   outline-offset: 3px;
-  border-radius: 2px;
-}
-
-/* Masthead */
-
-header {
-  padding: clamp(3rem, 9vw, 7rem) 0 clamp(2.5rem, 6vw, 5rem);
-}
-
-h1 {
-  margin: 0 0 0 -0.04em;
-  font-size: clamp(2.6rem, 13.5vw, 14rem);
-  font-weight: 900;
-  line-height: 0.9;
-  letter-spacing: -0.045em;
-}
-
-.about {
-  max-width: 34em;
-  margin: clamp(2rem, 6vw, 5rem) 0 0;
-  font-size: 1.25rem;
-  line-height: 1.5;
-}
-
-.install {
-  margin: 1.5rem 0 0;
-  color: var(--blush);
+  border-radius: 3px;
 }
 
 code {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.9em;
-  color: var(--gilt);
+  font-size: 0.875em;
 }
 
-/* Catalogue */
+header { padding: clamp(3rem, 8vw, 6rem) 0 clamp(1.5rem, 4vw, 3rem); }
 
-section {
-  display: grid;
-  grid-template-columns: minmax(9rem, 1fr) 3fr;
-  grid-template-rows: auto 1fr;
-  column-gap: clamp(1.5rem, 4vw, 4rem);
-  padding: clamp(1.75rem, 3.5vw, 3rem) 0;
-  border-top: 1px solid var(--seam);
+.mark { width: 3.5rem; height: 3.5rem; }
+
+h1 {
+  margin: 0.75rem 0 0;
+  font-size: clamp(2.75rem, 8vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
+
+.about {
+  max-width: 32em;
+  margin: 1.25rem auto 0;
+  font-size: 1.2rem;
+  color: var(--quiet);
+}
+
+section { padding: clamp(1.75rem, 4vw, 3rem) 0; }
 
 h2 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   font-weight: 700;
-  line-height: 1.3;
-  color: var(--gilt);
+  letter-spacing: -0.015em;
 }
 
-section > p {
-  grid-column: 1;
-  margin: 0.4rem 0 0;
-  max-width: 16em;
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: var(--blush);
-}
+.blurb { margin: 0.25rem 0 0; color: var(--quiet); }
 
-ul {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  margin: 0;
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 1.75rem 0 0;
   padding: 0;
   list-style: none;
 }
 
-li {
-  display: grid;
-  grid-template-columns: 15.5rem minmax(0, 34em);
-  column-gap: 1.5rem;
-  align-items: baseline;
-  padding: 0.3rem 0;
+.card {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 19rem;
+  padding: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  text-align: left;
 }
 
-li a {
-  justify-self: start;
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  text-decoration: none;
+.top {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex: 1;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   overflow-wrap: anywhere;
 }
 
-li a:hover {
-  color: var(--gilt);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
+h3 a { color: var(--ink); text-decoration: none; }
+h3 a:hover { color: var(--ruby); text-decoration: underline; }
+
+.card p { margin: 0.4rem 0 0; color: var(--quiet); font-size: 0.95rem; }
+.card p code { color: var(--ink); }
+
+.qr { flex: none; display: block; line-height: 0; }
+.qr img { display: block; width: 4.25rem; height: 4.25rem; }
+
+.install {
+  display: block;
+  margin: 1rem 0 0;
+  padding: 0.5rem 0.7rem;
+  background: var(--chip);
+  border-radius: 6px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow-x: auto;
+  user-select: all;
 }
 
-li span {
-  color: var(--blush);
-}
-
-/* Colophon */
+.links { margin: 0.75rem 0 0; font-size: 0.9rem; }
+.links a + a { margin-left: 1rem; }
 
 footer {
-  padding: clamp(1.75rem, 3.5vw, 3rem) 0 4rem;
-  border-top: 1px solid var(--seam);
-  color: var(--blush);
+  padding: 2rem 0 4rem;
+  color: var(--quiet);
   font-size: 0.9rem;
 }
 
-footer p {
-  max-width: 44em;
-  margin: 0 0 0.6rem;
-}
-
-footer a { color: var(--rose); text-underline-offset: 0.18em; }
-footer a:hover { color: var(--gilt); }
-
-@media (max-width: 62rem) {
-  section { display: block; }
-  section > p { max-width: 34em; }
-  ul { margin-top: 1.25rem; }
-}
-
-@media (max-width: 34rem) {
-  li { display: block; padding: 0.55rem 0; }
-  li a { display: inline-block; }
-  li span { display: block; }
-}
+footer p { max-width: 40em; margin: 0 auto 0.5rem; }
 </style>
 </head>
 <body>
 
 <header>
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#b0123f"/><path d="M9 4l7 8 7-8M2 12h28M16 12v17" stroke="#f3f2f7" stroke-width="1.4" fill="none"/></svg>
   <h1>Rubyworks</h1>
   <p class="about">Open-source Ruby gems by Thomas Sawyer and contributors. Thirty-two libraries, some first written for Ruby 1.8 and still maintained.</p>
-  <p class="install">Each name is the gem's name: <code>gem install facets</code></p>
 </header>
 
 <main>
 
 <section>
   <h2>Core extensions and data</h2>
-  <p>More methods for Ruby's own classes, and a few classes it doesn't have.</p>
-  <ul>
-    <li><a href="https://github.com/rubyworks/facets">facets</a> <span>Hundreds of extra methods for String, Array, Hash and the rest of the core, each loadable on its own.</span></li>
-    <li><a href="https://github.com/rubyworks/hashery">hashery</a> <span>Hash-like classes: OpenCascade, LRUHash, Dictionary, IniHash and a dozen more.</span></li>
-    <li><a href="https://github.com/rubyworks/pqueue">pqueue</a> <span>A priority queue in pure Ruby.</span></li>
-    <li><a href="https://github.com/rubyworks/radix">radix</a> <span>Convert numbers to and from any base.</span></li>
-    <li><a href="https://github.com/rubyworks/roman">roman</a> <span>Roman numerals as a class.</span></li>
-    <li><a href="https://github.com/rubyworks/vanunits">vanunits</a> <span>Units of measure as methods: <code>1.mile.to(km)</code>. Peter Vanbroekhoven's units system.</span></li>
-    <li><a href="https://github.com/rubyworks/anise">anise</a> <span>Annotations for classes and methods.</span></li>
-    <li><a href="https://github.com/rubyworks/platypus">platypus</a> <span>Type casting, method overloading and pseudo-types.</span></li>
+  <p class="blurb">More methods for Ruby&#39;s own classes, and a few classes it doesn&#39;t have.</p>
+  <ul class="cards">
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/facets">facets</a></h3>
+          <p>Hundreds of extra methods for String, Array, Hash and the rest of the core, each loadable on its own.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/facets" title="facets on GitHub"><img src="/qr/facets.svg" width="68" height="68" alt="QR code for facets on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install facets</code>
+      <p class="links"><a href="https://github.com/rubyworks/facets">GitHub</a><a href="https://rubygems.org/gems/facets">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/hashery">hashery</a></h3>
+          <p>Hash-like classes: OpenCascade, LRUHash, Dictionary, IniHash and a dozen more.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/hashery" title="hashery on GitHub"><img src="/qr/hashery.svg" width="68" height="68" alt="QR code for hashery on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install hashery</code>
+      <p class="links"><a href="https://github.com/rubyworks/hashery">GitHub</a><a href="https://rubygems.org/gems/hashery">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/pqueue">pqueue</a></h3>
+          <p>A priority queue in pure Ruby.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/pqueue" title="pqueue on GitHub"><img src="/qr/pqueue.svg" width="68" height="68" alt="QR code for pqueue on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install pqueue</code>
+      <p class="links"><a href="https://github.com/rubyworks/pqueue">GitHub</a><a href="https://rubygems.org/gems/pqueue">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/radix">radix</a></h3>
+          <p>Convert numbers to and from any base.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/radix" title="radix on GitHub"><img src="/qr/radix.svg" width="68" height="68" alt="QR code for radix on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install radix</code>
+      <p class="links"><a href="https://github.com/rubyworks/radix">GitHub</a><a href="https://rubygems.org/gems/radix">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/roman">roman</a></h3>
+          <p>Roman numerals as a class.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/roman" title="roman on GitHub"><img src="/qr/roman.svg" width="68" height="68" alt="QR code for roman on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install roman</code>
+      <p class="links"><a href="https://github.com/rubyworks/roman">GitHub</a><a href="https://rubygems.org/gems/roman">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/vanunits">vanunits</a></h3>
+          <p>Units of measure as methods: <code>1.mile.to(km)</code>. Peter Vanbroekhoven&#39;s units system.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/vanunits" title="vanunits on GitHub"><img src="/qr/vanunits.svg" width="68" height="68" alt="QR code for vanunits on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install vanunits</code>
+      <p class="links"><a href="https://github.com/rubyworks/vanunits">GitHub</a><a href="https://rubygems.org/gems/vanunits">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/anise">anise</a></h3>
+          <p>Annotations for classes and methods.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/anise" title="anise on GitHub"><img src="/qr/anise.svg" width="68" height="68" alt="QR code for anise on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install anise</code>
+      <p class="links"><a href="https://github.com/rubyworks/anise">GitHub</a><a href="https://rubygems.org/gems/anise">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/platypus">platypus</a></h3>
+          <p>Type casting, method overloading and pseudo-types.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/platypus" title="platypus on GitHub"><img src="/qr/platypus.svg" width="68" height="68" alt="QR code for platypus on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install platypus</code>
+      <p class="links"><a href="https://github.com/rubyworks/platypus">GitHub</a><a href="https://rubygems.org/gems/platypus">RubyGems</a></p>
+    </li>
   </ul>
 </section>
 
 <section>
   <h2>Ways of writing Ruby</h2>
-  <p>Experiments with the language itself.</p>
-  <ul>
-    <li><a href="https://github.com/rubyworks/cuts">cuts</a> <span>Aspect-oriented programming with cuts, transparent subclasses that wrap a class's methods.</span></li>
-    <li><a href="https://github.com/rubyworks/dci">dci</a> <span>Data, Context and Interaction, tried out in Ruby.</span></li>
-    <li><a href="https://github.com/rubyworks/backload">backload</a> <span>Callbacks for when a file is loaded or required.</span></li>
-    <li><a href="https://github.com/rubyworks/autoreload">autoreload</a> <span>Reloads libraries when their files change.</span></li>
-    <li><a href="https://github.com/rubyworks/main_like_module">main_like_module</a> <span>Gives the top-level object the module methods it lacks.</span></li>
+  <p class="blurb">Experiments with the language itself.</p>
+  <ul class="cards">
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/cuts">cuts</a></h3>
+          <p>Aspect-oriented programming with cuts, transparent subclasses that wrap a class&#39;s methods.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/cuts" title="cuts on GitHub"><img src="/qr/cuts.svg" width="68" height="68" alt="QR code for cuts on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install cuts</code>
+      <p class="links"><a href="https://github.com/rubyworks/cuts">GitHub</a><a href="https://rubygems.org/gems/cuts">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/dci">dci</a></h3>
+          <p>Data, Context and Interaction, tried out in Ruby.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/dci" title="dci on GitHub"><img src="/qr/dci.svg" width="68" height="68" alt="QR code for dci on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install dci</code>
+      <p class="links"><a href="https://github.com/rubyworks/dci">GitHub</a><a href="https://rubygems.org/gems/dci">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/backload">backload</a></h3>
+          <p>Callbacks for when a file is loaded or required.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/backload" title="backload on GitHub"><img src="/qr/backload.svg" width="68" height="68" alt="QR code for backload on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install backload</code>
+      <p class="links"><a href="https://github.com/rubyworks/backload">GitHub</a><a href="https://rubygems.org/gems/backload">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/autoreload">autoreload</a></h3>
+          <p>Reloads libraries when their files change.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/autoreload" title="autoreload on GitHub"><img src="/qr/autoreload.svg" width="68" height="68" alt="QR code for autoreload on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install autoreload</code>
+      <p class="links"><a href="https://github.com/rubyworks/autoreload">GitHub</a><a href="https://rubygems.org/gems/autoreload">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/main_like_module">main_like_module</a></h3>
+          <p>Gives the top-level object the module methods it lacks.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/main_like_module" title="main_like_module on GitHub"><img src="/qr/main_like_module.svg" width="68" height="68" alt="QR code for main_like_module on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install main_like_module</code>
+      <p class="links"><a href="https://github.com/rubyworks/main_like_module">GitHub</a><a href="https://rubygems.org/gems/main_like_module">RubyGems</a></p>
+    </li>
   </ul>
 </section>
 
 <section>
   <h2>Testing</h2>
-  <p>A test harness built from small parts that work together or alone.</p>
-  <ul>
-    <li><a href="https://github.com/rubyworks/rubytest">rubytest</a> <span>The harness: anything that responds to <code>call</code> is a test.</span></li>
-    <li><a href="https://github.com/rubyworks/spectrum">spectrum</a> <span>Test cases, specifications and features for Rubytest.</span></li>
-    <li><a href="https://github.com/rubyworks/lemon">lemon</a> <span>Unit tests arranged by class and method.</span></li>
-    <li><a href="https://github.com/rubyworks/qed">qed</a> <span>Documentation that runs: demos written in Markdown and checked as tests.</span></li>
-    <li><a href="https://github.com/rubyworks/ae">ae</a> <span>Assertions that read as expressions: <code>x.assert == y</code>.</span></li>
-    <li><a href="https://github.com/rubyworks/assay">assay</a> <span>Assertions as classes.</span></li>
-    <li><a href="https://github.com/rubyworks/brass">brass</a> <span>The bare assertion standard the other frameworks share.</span></li>
-    <li><a href="https://github.com/rubyworks/be">be</a> <span>Expectations in the <code>should be</code> style.</span></li>
-    <li><a href="https://github.com/rubyworks/tapout">tapout</a> <span>Reads TAP-Y and TAP-J test output and reports it in a format you choose.</span></li>
-    <li><a href="https://github.com/rubyworks/minitap">minitap</a> <span>TAP-Y and TAP-J output for Minitest.</span></li>
-    <li><a href="https://github.com/rubyworks/rspec-ontap">rspec-ontap</a> <span>TAP-Y and TAP-J output for RSpec.</span></li>
+  <p class="blurb">A test harness built from small parts that work together or alone.</p>
+  <ul class="cards">
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/rubytest">rubytest</a></h3>
+          <p>The harness: anything that responds to <code>call</code> is a test.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/rubytest" title="rubytest on GitHub"><img src="/qr/rubytest.svg" width="68" height="68" alt="QR code for rubytest on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install rubytest</code>
+      <p class="links"><a href="https://github.com/rubyworks/rubytest">GitHub</a><a href="https://rubygems.org/gems/rubytest">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/spectrum">spectrum</a></h3>
+          <p>Test cases, specifications and features for Rubytest.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/spectrum" title="spectrum on GitHub"><img src="/qr/spectrum.svg" width="68" height="68" alt="QR code for spectrum on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install spectrum</code>
+      <p class="links"><a href="https://github.com/rubyworks/spectrum">GitHub</a><a href="https://rubygems.org/gems/spectrum">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/lemon">lemon</a></h3>
+          <p>Unit tests arranged by class and method.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/lemon" title="lemon on GitHub"><img src="/qr/lemon.svg" width="68" height="68" alt="QR code for lemon on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install lemon</code>
+      <p class="links"><a href="https://github.com/rubyworks/lemon">GitHub</a><a href="https://rubygems.org/gems/lemon">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/qed">qed</a></h3>
+          <p>Documentation that runs: demos written in Markdown and checked as tests.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/qed" title="qed on GitHub"><img src="/qr/qed.svg" width="68" height="68" alt="QR code for qed on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install qed</code>
+      <p class="links"><a href="https://github.com/rubyworks/qed">GitHub</a><a href="https://rubygems.org/gems/qed">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/ae">ae</a></h3>
+          <p>Assertions that read as expressions: <code>x.assert == y</code>.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/ae" title="ae on GitHub"><img src="/qr/ae.svg" width="68" height="68" alt="QR code for ae on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install ae</code>
+      <p class="links"><a href="https://github.com/rubyworks/ae">GitHub</a><a href="https://rubygems.org/gems/ae">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/assay">assay</a></h3>
+          <p>Assertions as classes.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/assay" title="assay on GitHub"><img src="/qr/assay.svg" width="68" height="68" alt="QR code for assay on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install assay</code>
+      <p class="links"><a href="https://github.com/rubyworks/assay">GitHub</a><a href="https://rubygems.org/gems/assay">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/brass">brass</a></h3>
+          <p>The bare assertion standard the other frameworks share.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/brass" title="brass on GitHub"><img src="/qr/brass.svg" width="68" height="68" alt="QR code for brass on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install brass</code>
+      <p class="links"><a href="https://github.com/rubyworks/brass">GitHub</a><a href="https://rubygems.org/gems/brass">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/be">be</a></h3>
+          <p>Expectations in the <code>should be</code> style.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/be" title="be on GitHub"><img src="/qr/be.svg" width="68" height="68" alt="QR code for be on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install be</code>
+      <p class="links"><a href="https://github.com/rubyworks/be">GitHub</a><a href="https://rubygems.org/gems/be">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/tapout">tapout</a></h3>
+          <p>Reads TAP-Y and TAP-J test output and reports it in a format you choose.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/tapout" title="tapout on GitHub"><img src="/qr/tapout.svg" width="68" height="68" alt="QR code for tapout on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install tapout</code>
+      <p class="links"><a href="https://github.com/rubyworks/tapout">GitHub</a><a href="https://rubygems.org/gems/tapout">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/minitap">minitap</a></h3>
+          <p>TAP-Y and TAP-J output for Minitest.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/minitap" title="minitap on GitHub"><img src="/qr/minitap.svg" width="68" height="68" alt="QR code for minitap on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install minitap</code>
+      <p class="links"><a href="https://github.com/rubyworks/minitap">GitHub</a><a href="https://rubygems.org/gems/minitap">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/rspec-ontap">rspec-ontap</a></h3>
+          <p>TAP-Y and TAP-J output for RSpec.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/rspec-ontap" title="rspec-ontap on GitHub"><img src="/qr/rspec-ontap.svg" width="68" height="68" alt="QR code for rspec-ontap on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install rspec-ontap</code>
+      <p class="links"><a href="https://github.com/rubyworks/rspec-ontap">GitHub</a><a href="https://rubygems.org/gems/rspec-ontap">RubyGems</a></p>
+    </li>
   </ul>
 </section>
 
 <section>
   <h2>Command line</h2>
-  <p>For programs that run in a terminal.</p>
-  <ul>
-    <li><a href="https://github.com/rubyworks/ansi">ansi</a> <span>ANSI colours, progress bars, tables and other terminal output.</span></li>
-    <li><a href="https://github.com/rubyworks/clik">clik</a> <span>Command-line options in a few lines, with <code>Kernel#cli</code>.</span></li>
-    <li><a href="https://github.com/rubyworks/executable">executable</a> <span>Turns any class into a command-line interface.</span></li>
-    <li><a href="https://github.com/rubyworks/ratch">ratch</a> <span>Shell-style batch scripts in Ruby.</span></li>
+  <p class="blurb">For programs that run in a terminal.</p>
+  <ul class="cards">
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/ansi">ansi</a></h3>
+          <p>ANSI colours, progress bars, tables and other terminal output.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/ansi" title="ansi on GitHub"><img src="/qr/ansi.svg" width="68" height="68" alt="QR code for ansi on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install ansi</code>
+      <p class="links"><a href="https://github.com/rubyworks/ansi">GitHub</a><a href="https://rubygems.org/gems/ansi">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/clik">clik</a></h3>
+          <p>Command-line options in a few lines, with <code>Kernel#cli</code>.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/clik" title="clik on GitHub"><img src="/qr/clik.svg" width="68" height="68" alt="QR code for clik on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install clik</code>
+      <p class="links"><a href="https://github.com/rubyworks/clik">GitHub</a><a href="https://rubygems.org/gems/clik">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/executable">executable</a></h3>
+          <p>Turns any class into a command-line interface.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/executable" title="executable on GitHub"><img src="/qr/executable.svg" width="68" height="68" alt="QR code for executable on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install executable</code>
+      <p class="links"><a href="https://github.com/rubyworks/executable">GitHub</a><a href="https://rubygems.org/gems/executable">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/ratch">ratch</a></h3>
+          <p>Shell-style batch scripts in Ruby.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/ratch" title="ratch on GitHub"><img src="/qr/ratch.svg" width="68" height="68" alt="QR code for ratch on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install ratch</code>
+      <p class="links"><a href="https://github.com/rubyworks/ratch">GitHub</a><a href="https://rubygems.org/gems/ratch">RubyGems</a></p>
+    </li>
   </ul>
 </section>
 
 <section>
   <h2>Documentation and releases</h2>
-  <p>Tools for looking after a project.</p>
-  <ul>
-    <li><a href="https://github.com/rubyworks/dnote">dnote</a> <span>Collects TODO, FIXME and other developer notes from source code.</span></li>
-    <li><a href="https://github.com/rubyworks/vclog">vclog</a> <span>Writes changelogs and release histories from version control.</span></li>
-    <li><a href="https://github.com/rubyworks/tomparse">tomparse</a> <span>A parser for TomDoc comments.</span></li>
-    <li><a href="https://github.com/rubyworks/yard-tomdoc">yard-tomdoc</a> <span>TomDoc syntax for YARD.</span></li>
+  <p class="blurb">Tools for looking after a project.</p>
+  <ul class="cards">
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/dnote">dnote</a></h3>
+          <p>Collects TODO, FIXME and other developer notes from source code.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/dnote" title="dnote on GitHub"><img src="/qr/dnote.svg" width="68" height="68" alt="QR code for dnote on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install dnote</code>
+      <p class="links"><a href="https://github.com/rubyworks/dnote">GitHub</a><a href="https://rubygems.org/gems/dnote">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/vclog">vclog</a></h3>
+          <p>Writes changelogs and release histories from version control.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/vclog" title="vclog on GitHub"><img src="/qr/vclog.svg" width="68" height="68" alt="QR code for vclog on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install vclog</code>
+      <p class="links"><a href="https://github.com/rubyworks/vclog">GitHub</a><a href="https://rubygems.org/gems/vclog">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/tomparse">tomparse</a></h3>
+          <p>A parser for TomDoc comments.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/tomparse" title="tomparse on GitHub"><img src="/qr/tomparse.svg" width="68" height="68" alt="QR code for tomparse on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install tomparse</code>
+      <p class="links"><a href="https://github.com/rubyworks/tomparse">GitHub</a><a href="https://rubygems.org/gems/tomparse">RubyGems</a></p>
+    </li>
+    <li class="card">
+      <div class="top">
+        <div>
+          <h3><a href="https://github.com/rubyworks/yard-tomdoc">yard-tomdoc</a></h3>
+          <p>TomDoc syntax for YARD.</p>
+        </div>
+        <a class="qr" href="https://github.com/rubyworks/yard-tomdoc" title="yard-tomdoc on GitHub"><img src="/qr/yard-tomdoc.svg" width="68" height="68" alt="QR code for yard-tomdoc on GitHub" loading="lazy"></a>
+      </div>
+      <code class="install" tabindex="0">gem install yard-tomdoc</code>
+      <p class="links"><a href="https://github.com/rubyworks/yard-tomdoc">GitHub</a><a href="https://rubygems.org/gems/yard-tomdoc">RubyGems</a></p>
+    </li>
   </ul>
 </section>
 
@@ -254,7 +556,7 @@ footer a:hover { color: var(--gilt); }
 <footer>
   <p>All source is at <a href="https://github.com/rubyworks">github.com/rubyworks</a>, and every gem is on <a href="https://rubygems.org/profiles/transami">RubyGems</a>.</p>
   <p>Retired projects, Turn and Smeagol among them, are kept read-only at <a href="https://github.com/rubyunworks">github.com/rubyunworks</a>.</p>
-  <p>The blog that lived here from 2008 to 2011 is in <a href="https://github.com/rubyworks/rubyworks.github.com/commits/master">this site's history</a>.</p>
+  <p>The blog that lived here from 2008 to 2011 is in <a href="https://github.com/rubyworks/rubyworks.github.io/commits/master">this site's history</a>.</p>
 </footer>
 
 </body>
