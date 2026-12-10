@@ -33,16 +33,6 @@ def qr(name)
   abort "qrencode failed for #{name}" unless ok
 end
 
-NUMBERS = %w[zero one two three four five six seven eight nine ten] +
-          %w[eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen]
-TENS    = %w[_ _ twenty thirty forty fifty sixty seventy eighty ninety]
-
-def words(n)
-  return NUMBERS[n] if n < 20
-  return n.to_s if n > 99
-  [TENS[n / 10], (NUMBERS[n % 10] if n % 10 > 0)].compact.join("-")
-end
-
 STYLE = <<~CSS
   @font-face {
     font-family: "Schibsted Grotesk";
@@ -266,7 +256,7 @@ index = page("Rubyworks", <<~HTML)
   <header>
     #{MARK}
     <h1>Rubyworks</h1>
-    <p class="about">Open-source Ruby gems by Thomas Sawyer and contributors. #{words(count).capitalize} libraries, some first written for Ruby 1.8 and still maintained.</p>
+    <p class="about">Open-source Ruby gems by Thomas Sawyer and contributors. Some were first written for Ruby 1.8, and all are still maintained.</p>
   </header>
 
   <main>
