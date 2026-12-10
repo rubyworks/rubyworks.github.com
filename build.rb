@@ -255,10 +255,15 @@ STYLE = <<~CSS
   footer a:hover { color: var(--ruby); }
 CSS
 
-MARK = gem(STONES["ruby"], "mark")
+# The Rubyworks logo, above the title and in the browser tab. Its facet
+# lines are cut in the page's own colour.
+MARK = <<~SVG.strip
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#b0123f"/><path d="M9 4l7 8 7-8M2 12h28M16 12v17" stroke="#111015" stroke-width="1.4" fill="none"/></svg>
+SVG
 
-ICON = "data:image/svg+xml," + gem(STONES["ruby"]).sub(' class="gem"', ' xmlns="http://www.w3.org/2000/svg"')
-         .gsub(" aria-hidden=\"true\"", "").gsub('"', "'").gsub("#", "%23").gsub("<", "%3C").gsub(">", "%3E")
+ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E" \
+       "%3Cpath d='M9 4h14l7 8-14 17L2 12z' fill='%23b0123f'/%3E" \
+       "%3Cpath d='M9 4l7 8 7-8M2 12h28M16 12v17' stroke='%23f3f2f7' stroke-width='1.4' fill='none'/%3E%3C/svg%3E"
 
 def page(title, body)
   <<~HTML
