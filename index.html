@@ -1,361 +1,261 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <title>Ruby Works</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rubyworks</title>
+<meta name="description" content="Open-source Ruby gems: Facets, ANSI, Hashery, QED, Rubytest and more, kept running on current Ruby.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 4h14l7 8-14 17L2 12z' fill='%23b3122f'/%3E%3Cpath d='M9 4l7 8 7-8M2 12h28M16 12v17' stroke='%23f9e7e1' stroke-width='1.5' fill='none'/%3E%3C/svg%3E">
+<style>
+@font-face {
+  font-family: "Besley";
+  src: url("fonts/besley.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
 
-  <link REL="SHORTCUT ICON" HREF="/assets/images/ruby_1.jpg" />
-  <link REL="styleSheet" href="/assets/style.css" TYPE="text/css" MEDIA="screen"/>
+:root {
+  --garnet: #4a0c1c;
+  --seam: #6d2434;
+  --rose: #f9e7e1;
+  --blush: #e0b3ae;
+  --gilt: #f2c879;
+}
 
-  <script type="text/javascript" src="/assets/jquery.js"></script>
-  <script type="text/javascript" src="/assets/rubyworks.js"></script>
+* { box-sizing: border-box; }
 
-  <!-- flattr -->
-  <script type="text/javascript">
-  /* <![CDATA[ */
-      (function() {
-          var s = document.createElement('script'), t = document.getElementsByTagName('script')[0];
-          s.type = 'text/javascript';
-          s.async = true;
-          s.src = 'http://api.flattr.com/js/0.6/load.js?mode=auto';
-          t.parentNode.insertBefore(s, t);
-      })();
-  /* ]]> */
-  </script>
+html {
+  background: var(--garnet);
+  color: var(--rose);
+  font-family: "Besley", Rockwell, "Roboto Slab", Georgia, serif;
+  font-size: 106.25%;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0 clamp(1.25rem, 5vw, 4.5rem);
+}
+
+a { color: inherit; }
+a:focus-visible {
+  outline: 2px solid var(--gilt);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Masthead */
+
+header {
+  padding: clamp(3rem, 9vw, 7rem) 0 clamp(2.5rem, 6vw, 5rem);
+}
+
+h1 {
+  margin: 0 0 0 -0.04em;
+  font-size: clamp(2.6rem, 13.5vw, 14rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+.about {
+  max-width: 34em;
+  margin: clamp(2rem, 6vw, 5rem) 0 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.install {
+  margin: 1.5rem 0 0;
+  color: var(--blush);
+}
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  color: var(--gilt);
+}
+
+/* Catalogue */
+
+section {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) 3fr;
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.75rem, 3.5vw, 3rem) 0;
+  border-top: 1px solid var(--seam);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--gilt);
+}
+
+section > p {
+  grid-column: 1;
+  margin: 0.4rem 0 0;
+  max-width: 16em;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--blush);
+}
+
+ul {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 34em);
+  column-gap: 1.5rem;
+  align-items: baseline;
+  padding: 0.3rem 0;
+}
+
+li a {
+  justify-self: start;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+li a:hover {
+  color: var(--gilt);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+li span {
+  color: var(--blush);
+}
+
+/* Colophon */
+
+footer {
+  padding: clamp(1.75rem, 3.5vw, 3rem) 0 4rem;
+  border-top: 1px solid var(--seam);
+  color: var(--blush);
+  font-size: 0.9rem;
+}
+
+footer p {
+  max-width: 44em;
+  margin: 0 0 0.6rem;
+}
+
+footer a { color: var(--rose); text-underline-offset: 0.18em; }
+footer a:hover { color: var(--gilt); }
+
+@media (max-width: 62rem) {
+  section { display: block; }
+  section > p { max-width: 34em; }
+  ul { margin-top: 1.25rem; }
+}
+
+@media (max-width: 34rem) {
+  li { display: block; padding: 0.55rem 0; }
+  li a { display: inline-block; }
+  li span { display: block; }
+}
+</style>
 </head>
-
 <body>
 
-<div style="margin: 0 auto; width: 960px;">
+<header>
+  <h1>Rubyworks</h1>
+  <p class="about">Open-source Ruby gems by Thomas Sawyer and contributors. Thirty-two libraries, some first written for Ruby 1.8 and still maintained.</p>
+  <p class="install">Each name is the gem's name: <code>gem install facets</code></p>
+</header>
 
-<!-- Title -->
-<div class="nav">
+<main>
 
-  <table width="100%">
-  <tr>
-  <td class="nav-menu">
-    <a href="/index.html">Blog.read</a>
-    <a href="/projects.html">Project.list</a>
-    <a href="/rubynew.html">Ruby.new</a>
-    <a href="http://github.com/rubyworks/">GitHub.com</a>
-  </td>
-  <td class="search-box">
-    <FORM method="GET" action="http://www.google.com/group/ruby-talk-google/search?hl=en" target="_blank">
-    <!-- Search Google -->
-    <input type="text" name="q" size="25" maxlength="255" value="" class="search-input" />
-    <input type="hidden" name="hl" value="en" />
-    <input type="hidden" name="group" value="ruby-talk-google" />
-    <input type="submit" name="qt_g" VALUE="Search Ruby-Talk" />
-    <!-- Search Google -->
-    </FORM>
-  </td>
-  </tr>
-  </table>
+<section>
+  <h2>Core extensions and data</h2>
+  <p>More methods for Ruby's own classes, and a few classes it doesn't have.</p>
+  <ul>
+    <li><a href="https://github.com/rubyworks/facets">facets</a> <span>Hundreds of extra methods for String, Array, Hash and the rest of the core, each loadable on its own.</span></li>
+    <li><a href="https://github.com/rubyworks/hashery">hashery</a> <span>Hash-like classes: OpenCascade, LRUHash, Dictionary, IniHash and a dozen more.</span></li>
+    <li><a href="https://github.com/rubyworks/pqueue">pqueue</a> <span>A priority queue in pure Ruby.</span></li>
+    <li><a href="https://github.com/rubyworks/radix">radix</a> <span>Convert numbers to and from any base.</span></li>
+    <li><a href="https://github.com/rubyworks/roman">roman</a> <span>Roman numerals as a class.</span></li>
+    <li><a href="https://github.com/rubyworks/vanunits">vanunits</a> <span>Units of measure as methods: <code>1.mile.to(km)</code>. Peter Vanbroekhoven's units system.</span></li>
+    <li><a href="https://github.com/rubyworks/anise">anise</a> <span>Annotations for classes and methods.</span></li>
+    <li><a href="https://github.com/rubyworks/platypus">platypus</a> <span>Type casting, method overloading and pseudo-types.</span></li>
+  </ul>
+</section>
 
-  <div style="float: right; padding-top: 30px; padding-left: 10px;">
-    <a class="FlattrButton" style="display:none;" href="http://rubyworks.github.com"></a>
-    <noscript>
-      <a href="http://flattr.com/thing/324911/Rubyworks-Ruby-Development-Fund" target="_blank">
-        <img src="http://api.flattr.com/button/flattr-badge-large.png" alt="Flattr this" title="Flattr this" border="0" />
-      </a>
-    </noscript>
-  </div>
+<section>
+  <h2>Ways of writing Ruby</h2>
+  <p>Experiments with the language itself.</p>
+  <ul>
+    <li><a href="https://github.com/rubyworks/cuts">cuts</a> <span>Aspect-oriented programming with cuts, transparent subclasses that wrap a class's methods.</span></li>
+    <li><a href="https://github.com/rubyworks/dci">dci</a> <span>Data, Context and Interaction, tried out in Ruby.</span></li>
+    <li><a href="https://github.com/rubyworks/backload">backload</a> <span>Callbacks for when a file is loaded or required.</span></li>
+    <li><a href="https://github.com/rubyworks/autoreload">autoreload</a> <span>Reloads libraries when their files change.</span></li>
+    <li><a href="https://github.com/rubyworks/main_like_module">main_like_module</a> <span>Gives the top-level object the module methods it lacks.</span></li>
+  </ul>
+</section>
 
-  <div style="float: right; padding-top: 40px;">
-  <a href='http://www.pledgie.com/campaigns/15553'>
-    <img alt='Click here to lend your support to: Rubyworks Ruby Development Fund and make a donation at www.pledgie.com !'
-         src='http://www.pledgie.com/campaigns/15553.png?skin_name=chrome' border='0' />
-  </a>
-  </div>
+<section>
+  <h2>Testing</h2>
+  <p>A test harness built from small parts that work together or alone.</p>
+  <ul>
+    <li><a href="https://github.com/rubyworks/rubytest">rubytest</a> <span>The harness: anything that responds to <code>call</code> is a test.</span></li>
+    <li><a href="https://github.com/rubyworks/spectrum">spectrum</a> <span>Test cases, specifications and features for Rubytest.</span></li>
+    <li><a href="https://github.com/rubyworks/lemon">lemon</a> <span>Unit tests arranged by class and method.</span></li>
+    <li><a href="https://github.com/rubyworks/qed">qed</a> <span>Documentation that runs: demos written in Markdown and checked as tests.</span></li>
+    <li><a href="https://github.com/rubyworks/ae">ae</a> <span>Assertions that read as expressions: <code>x.assert == y</code>.</span></li>
+    <li><a href="https://github.com/rubyworks/assay">assay</a> <span>Assertions as classes.</span></li>
+    <li><a href="https://github.com/rubyworks/brass">brass</a> <span>The bare assertion standard the other frameworks share.</span></li>
+    <li><a href="https://github.com/rubyworks/be">be</a> <span>Expectations in the <code>should be</code> style.</span></li>
+    <li><a href="https://github.com/rubyworks/tapout">tapout</a> <span>Reads TAP-Y and TAP-J test output and reports it in a format you choose.</span></li>
+    <li><a href="https://github.com/rubyworks/minitap">minitap</a> <span>TAP-Y and TAP-J output for Minitest.</span></li>
+    <li><a href="https://github.com/rubyworks/rspec-ontap">rspec-ontap</a> <span>TAP-Y and TAP-J output for RSpec.</span></li>
+  </ul>
+</section>
 
-</div>
+<section>
+  <h2>Command line</h2>
+  <p>For programs that run in a terminal.</p>
+  <ul>
+    <li><a href="https://github.com/rubyworks/ansi">ansi</a> <span>ANSI colours, progress bars, tables and other terminal output.</span></li>
+    <li><a href="https://github.com/rubyworks/clik">clik</a> <span>Command-line options in a few lines, with <code>Kernel#cli</code>.</span></li>
+    <li><a href="https://github.com/rubyworks/executable">executable</a> <span>Turns any class into a command-line interface.</span></li>
+    <li><a href="https://github.com/rubyworks/ratch">ratch</a> <span>Shell-style batch scripts in Ruby.</span></li>
+  </ul>
+</section>
 
-<div style="padding: 50px; background: white; box-shadow: 10px 10px 5px #511; -moz-box-shadow: 10px 10px 5px #511;">
+<section>
+  <h2>Documentation and releases</h2>
+  <p>Tools for looking after a project.</p>
+  <ul>
+    <li><a href="https://github.com/rubyworks/dnote">dnote</a> <span>Collects TODO, FIXME and other developer notes from source code.</span></li>
+    <li><a href="https://github.com/rubyworks/vclog">vclog</a> <span>Writes changelogs and release histories from version control.</span></li>
+    <li><a href="https://github.com/rubyworks/tomparse">tomparse</a> <span>A parser for TomDoc comments.</span></li>
+    <li><a href="https://github.com/rubyworks/yard-tomdoc">yard-tomdoc</a> <span>TomDoc syntax for YARD.</span></li>
+  </ul>
+</section>
 
+</main>
 
-<div class="page">
-
-
-  <div class="post">
-    <div class="title">
-      <span class="date" style="float: right; padding-top: 5px;">2011-06-30</span>
-      <a href="2011-07-14-ansi_1.3.0/index.html">ANSI 1.3.0</a>
-    </div>
-    <div class="btext">
-      <p>ANSI 1.3.0 has been release. If you are not familiar with ANSI,
-it is a collection of ANSI escape code related libraries enabling
-ANSI code based colorization and stylization of output on TTY
-consoles.</p>
-
-    </div>
-    <p><a href="2011-07-14-ansi_1.3.0/index.html">Continue Reading</a></p>
-    <!-- <small>Written by trans</small> -->
-  </div>
-  <br/><br/>
-
-  <div class="post">
-    <div class="title">
-      <span class="date" style="float: right; padding-top: 5px;">2010-05-08</span>
-      <a href="2010-05-08-hashery_and_mixers/index.html">Hashery and Mixers</a>
-    </div>
-    <div class="btext">
-      <p>Perhaps you've already heard that Ruby Facets is filtering it's arsenal
-of code to provide ONLY core and standard library extension methods.
-This means a number of classes and modules that remained in Ruby Facets
-after the last "<i>MORE library clean-up</i>" have to move out. The question
-is, where to?</p>
-
-<p>Somewhat surprisingly, much of the remaining MORE library's classes and
-modules fall into two categories, and based on this have found their way
-into two new spin-off projects: The <a href="http://rubyworks.github.com/hashery">Ruby Hashery</a>
-and <a href="http://rubyworks.github.com/mixers">Ruby Mixers</a>.
-In both projects are found a small collection of nicely related libraries.
-In Hashery, it is a collection of Hash-like classes. While in Mixers, it
-is a collection of mixin modules. Be sure to check them out. If you were
-using any of these libraries before, now you know where to find them
-when Facets 3.0 comes out.</p>
-
-    </div>
-    <p><a href="2010-05-08-hashery_and_mixers/index.html">Continue Reading</a></p>
-    <!-- <small>Written by trans</small> -->
-  </div>
-  <br/><br/>
-
-  <div class="post">
-    <div class="title">
-      <span class="date" style="float: right; padding-top: 5px;">2010-04-18</span>
-      <a href="2010-04-18-strmask_0.3.0/index.html">String::Mask 0.3.0</a>
-    </div>
-    <div class="btext">
-      <p>String::Mask provides a tool for manipulating strings
-in a logicomathematical manner (e.g. add, subtract, xor)
-using <i>masks</i>. This new release simply changes #to_s
-and #inspect to return strings with the mask character
-re-inserted. Here are some examples.</p>
-
-    </div>
-    <p><a href="2010-04-18-strmask_0.3.0/index.html">Continue Reading</a></p>
-    <!-- <small>Written by trans</small> -->
-  </div>
-  <br/><br/>
-
-  <div class="post">
-    <div class="title">
-      <span class="date" style="float: right; padding-top: 5px;">2010-04-14</span>
-      <a href="2010-04-14-open_hash/index.html">Is OpenHash a Bad Idea?</a>
-    </div>
-    <div class="btext">
-      <p>A long time ago, in an now long forgotten ruby-talk thread, a poster
-asked, "what's all the fuss over these open classes? If you
-really need something like that just open up a Hash and add method_missing",
-or something to that effect. It seemed a reasonable comment. And for some
-time after I thought the poster made a good point: for simple needs
-an "OpenHash" is a good light-weight solution, useful to many cases.
-The basic implementation of an OpenHash is as follows.</p>
-
-    </div>
-    <p><a href="2010-04-14-open_hash/index.html">Continue Reading</a></p>
-    <!-- <small>Written by trans</small> -->
-  </div>
-  <br/><br/>
-
-  <div class="post">
-    <div class="title">
-      <span class="date" style="float: right; padding-top: 5px;">2010-04-06</span>
-      <a href="2010-04-06-paramix_2.0.0/index.html">Paramix 2.0.0</a>
-    </div>
-    <div class="btext">
-      <p>Thanks to a conversation with Jonathan Rochkind,
-<a href="http://rubyworks.github.com/anise">Paramix</a>
-has been completely rewritten.  Whereas anonymous modules
-were avoided in prior versions, it has become clear that
-the worries of memory consumption that would accompany them
-were largely unfounded. The new code is refreshingly concise,
-and the design fully comforms to POLS.</p>
-
-    </div>
-    <p><a href="2010-04-06-paramix_2.0.0/index.html">Continue Reading</a></p>
-    <!-- <small>Written by trans</small> -->
-  </div>
-  <br/><br/>
-
-  <div class="post">
-    <div class="title">
-      <span class="date" style="float: right; padding-top: 5px;">2010-02-22</span>
-      <a href="2010-02-22-vanunits_1.0.0/index.html">VanUnits 1.0.0</a>
-    </div>
-    <div class="btext">
-      <p>VanUnits is the SI units system originally underpinning Stick.
-Stick has implemented a new <i>experimental</i> unit system,
-so the prior system, which remains a very competent and useful
-system, is being spun-off as VanUnits, named after the primary
-designer Peter Vanbroekhoven.</p>
-
-<p>The components included are the base unit system, the
-currency system (which needs an online backend to function),
-and a set of scientific constants utilizing the units.</p>
-
-    </div>
-    <p><a href="2010-02-22-vanunits_1.0.0/index.html">Continue Reading</a></p>
-    <!-- <small>Written by trans</small> -->
-  </div>
-  <br/><br/>
-
-  <div class="post">
-    <div class="title">
-      <span class="date" style="float: right; padding-top: 5px;">2009-12-26</span>
-      <a href="2009-12-26-tracepoint_1.1.0/index.html">TracePoint 1.1.0</a>
-    </div>
-    <div class="btext">
-      <p><a href="http://rubyworks.github.com/tracepoint">TracePoint</a>
-is a Binding with the addition of event information. In theory
-it would function very well as the join-point for AOP. In practice
-it provides a much better approach to #set_trace_func. This release
-(finally!) adds multi-tracing and named traces.</p>
-
-    </div>
-    <p><a href="2009-12-26-tracepoint_1.1.0/index.html">Continue Reading</a></p>
-    <!-- <small>Written by trans</small> -->
-  </div>
-  <br/><br/>
-
-  <div class="post">
-    <div class="title">
-      <span class="date" style="float: right; padding-top: 5px;">2009-12-01</span>
-      <a href="2009-12-01-xdg_1.0.0/index.html">XDG 1.0.0</a>
-    </div>
-    <div class="btext">
-      <p>This is a major re-implementation of the <a href="http://rubyworks.github.com/xdg">XDG</a>
-API to be more flexible and object-oriented. Instead of a single module with every
-needed method, the system is divided up into sub-modules, one for each set of XDG
-locations. So, for example, instead of "XDG.data_dirs" you use "XDG::Data.dirs"
-or "XDG.data.dirs".</p>
-
-<p>Would love to get feedback on this project, especially suggestions on how it can be
-enhanced to support more aspects of XDG standards.</p>
-
-    </div>
-    <p><a href="2009-12-01-xdg_1.0.0/index.html">Continue Reading</a></p>
-    <!-- <small>Written by trans</small> -->
-  </div>
-  <br/><br/>
-
-  <div class="post">
-    <div class="title">
-      <span class="date" style="float: right; padding-top: 5px;">2009-09-30</span>
-      <a href="2009-09-30-functor/index.html">The Facetnating Functor</a>
-    </div>
-    <div class="btext">
-      <p>In Ruby 1.9, Enumerable methods return an Enumerator when no block is provided them.
-This makes it very convenient to chain methods in what is often called <em>fluid notation</em>.
-For example, rather than the usual <code>#each_with_index</code>, one can use:</p>
-
-    </div>
-    <p><a href="2009-09-30-functor/index.html">Continue Reading</a></p>
-    <!-- <small>Written by trans</small> -->
-  </div>
-  <br/><br/>
-
-  <div class="post">
-    <div class="title">
-      <span class="date" style="float: right; padding-top: 5px;">2009-08-24</span>
-      <a href="2009-08-24-new_website/index.html">RubyWorks::Website.new</a>
-    </div>
-    <div class="btext">
-      <p>Recently I set out to migrate most of my work from Rubyforge to GitHub, in so doing I needed a umbrella account to place all these
-wonderfully chewy morsals. In deliberating a name for the account I recollected the very first Ruby website I had ever created back
-in 2002. It was called Ruby Works and hosted at http://transami.net/ruby. It has long been defunct, but it seems fitting to bring my
-waining Ruby career to a conclusion by coming full circle. And so Ruby Works was reborn.</p>
-
-<p>In the process of this migration I made myself this nifty new blog built with <a href="http://proutils.github.com/brite">Brite</a>, my home grown
-static website and weblog construction kit.</p>
-
-<p>In any case, this website is dedicated to the many awesome Ruby projects I've had the privilege to develop and maintain over the years.
-Combined with <a href="http://proutils.github.com">ProUtils</a> these cover my complete works in the Rubydom. Most of the projects are in good
-working order. In fact, I've only let a couple non-useable projects into the collection, in their case because I would like to get
-them working soon. All the rest good to go, some in relatviely perfect order, others still a little rough around the edges, but
-still usable.</p>
-
-<p>As time wears on I'll blog about these various projects here (now that I have this spiffy new blog). If you would like to discuss any
-of these projects please hop over the the <a href="http://googlegroups.com/group/rubyworks-mailinglist">Google Group</a>. I setup the group
-just for that purpose.</p>
-
-    </div>
-    <p><a href="2009-08-24-new_website/index.html">Continue Reading</a></p>
-    <!-- <small>Written by trans</small> -->
-  </div>
-  <br/><br/>
-
-  <div class="post">
-    <div class="title">
-      <span class="date" style="float: right; padding-top: 5px;">2009-05-28</span>
-      <a href="2009-05-28-anise_0.4.0/index.html">Anise 0.4.0</a>
-    </div>
-    <div class="btext">
-      <p>New release of <a href="http://rubyworks.github.com/anise">Anise</a>
-adds a callback method #annotation_added. It is a striaght-forward callback
-method patterned after Ruby's other built-in callbacks. The callback
-can be used to allow for the creation of "<i>active</i>" annotations.</p>
-
-    </div>
-    <p><a href="2009-05-28-anise_0.4.0/index.html">Continue Reading</a></p>
-    <!-- <small>Written by trans</small> -->
-  </div>
-  <br/><br/>
-
-  <div class="post">
-    <div class="title">
-      <span class="date" style="float: right; padding-top: 5px;">2008-11-23</span>
-      <a href="2008-11-23-hash_rekey/index.html">Facets Hash#rekey</a>
-    </div>
-    <div class="btext">
-      <p>This is the first in a series of posts in which I plan to introduce my fellow Rubyists to the plethora or goodness that is <a href="http://facets.rubyforge.org">Ruby Facets</a>.</p>
-
-<p>Ruby Facets has been in development for several years, starting out as a rather rag-tag collection general purpose Ruby scripts, and has evolved into the latest release, version 2.5.0, which has reached a nice level of maturity --getting pretty close, I suppose one could say, to that stately realm of "enterprise-ready".</p>
-
-<p>Every few weeks or so, I'll pick a library or particular extension and expound upon it. While the main intent of this series is to let others know what Facets makes available to them. I will also use it as a platform to further improve and polish Facets. So please, feel free to comment, make suggestions and point out alternatives, so that Facets might better serve the Ruby community in the future.
-
-Okay, now to the meat of this edition...
-
-I decided to start with something quite simple, but very useful, homogenizing hash keys. Currently in Ruby, this requires code like:</p>
-
-
-
-
-    </div>
-    <p><a href="2008-11-23-hash_rekey/index.html">Continue Reading</a></p>
-    <!-- <small>Written by trans</small> -->
-  </div>
-  <br/><br/>
-
-
-</div>
-
-
-
-<br/><br/>
-
-<div style="text-align: center;">
-  <script type="text/javascript"><!--
-  google_ad_client = "pub-1126154564663472";
-  /* RUBYWORKS 09-10-02 728x90 */
-  google_ad_slot = "0788888658";
-  google_ad_width = 728;
-  google_ad_height = 90;
-  //-->
-  </script>
-  <script type="text/javascript"
-  src="http://pagead2.googlesyndication.com/pagead/show_ads.js">
-  </script>
-</div>
-
-<br/><br/>
-
-<div class="footer">
-(c) 2002 Thomas Sawyer, All Rights Reserved. Special Thanks to Dieter Stein for the Ruby icon.
-Graphic image is "Serpent" by Ruby Lee.
-</div>
+<footer>
+  <p>All source is at <a href="https://github.com/rubyworks">github.com/rubyworks</a>, and every gem is on <a href="https://rubygems.org/profiles/transami">RubyGems</a>.</p>
+  <p>Retired projects, Turn and Smeagol among them, are kept read-only at <a href="https://github.com/rubyunworks">github.com/rubyunworks</a>.</p>
+  <p>The blog that lived here from 2008 to 2011 is in <a href="https://github.com/rubyworks/rubyworks.github.com/commits/master">this site's history</a>.</p>
+</footer>
 
 </body>
-
-</div>
 </html>
