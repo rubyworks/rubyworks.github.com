@@ -3,6 +3,7 @@
 #   ruby build.rb
 #
 # A card's title is the gem's name capitalized, unless a `title` is given.
+# Its home page is https://rubyworks.github.io/NAME/, unless `home: false`.
 #
 - group: Core extensions and data
   about: More methods for Ruby's own classes, and a few classes it doesn't have.
@@ -13,7 +14,9 @@
       title: PQueue
       about: A priority queue in pure Ruby.
     radix: Convert numbers to and from any base.
-    roman: Roman numerals as a class.
+    roman:
+      about: Roman numerals as a class.
+      home: false
     vanunits:
       title: VanUnits
       about: "Units of measure as methods: `1.mile.to(km)`. Peter Vanbroekhoven's units system."
@@ -39,7 +42,9 @@
   about: A test harness built from small parts that work together or alone.
   gems:
     rubytest: "The harness: anything that responds to `call` is a test."
-    spectrum: Test cases, specifications and features for Rubytest.
+    spectrum:
+      about: Test cases, specifications and features for Rubytest.
+      home: false
     lemon: Unit tests arranged by class and method.
     qed:
       title: QED
@@ -51,7 +56,9 @@
     brass:
       title: BRASS
       about: The bare assertion standard the other frameworks share.
-    be: Expectations in the `should be` style.
+    be:
+      about: Expectations in the `should be` style.
+      home: false
     tapout: Reads TAP-Y and TAP-J test output and reports it in a format you choose.
     minitap: TAP-Y and TAP-J output for Minitest.
     rspec-ontap:
@@ -67,6 +74,7 @@
     clik:
       title: CLIK
       about: Command-line options in a few lines, with `Kernel#cli`.
+      home: false
     executable: Turns any class into a command-line interface.
     ratch: Shell-style batch scripts in Ruby.
 

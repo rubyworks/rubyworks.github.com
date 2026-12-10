@@ -142,8 +142,11 @@ h3 a:hover { color: var(--ruby); text-decoration: underline; }
   user-select: all;
 }
 
-.links { margin: 0.75rem 0 0; font-size: 0.9rem; }
-.links a + a { margin-left: 1rem; }
+.card .links { display: flex; gap: 0.9rem; margin: 0.9rem 0 0; }
+.links a { display: block; color: var(--quiet); line-height: 0; }
+.links a:hover { color: var(--ruby); }
+.links svg { display: block; width: 1.4rem; height: 1.4rem; }
+.links a:last-child svg { width: 1.8rem; height: 1.8rem; margin: -0.2rem; }
 
 footer {
   padding: 2rem 0 4rem;
@@ -171,46 +174,46 @@ footer p { max-width: 40em; margin: 0 auto 0.5rem; }
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/facets">Facets</a></h3>
+          <h3><a href="https://rubyworks.github.io/facets/">Facets</a></h3>
           <p>Hundreds of extra methods for String, Array, Hash and the rest of the core, each loadable on its own.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/facets" title="Facets on GitHub"><img src="/qr/facets.svg" width="68" height="68" alt="QR code for Facets on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/facets/" title="Facets home page"><img src="/qr/facets.svg" width="68" height="68" alt="QR code for the Facets home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install facets</code>
-      <p class="links"><a href="https://github.com/rubyworks/facets">GitHub</a><a href="https://rubygems.org/gems/facets">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/facets/" title="Facets home page" aria-label="Facets home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/facets" title="Facets on GitHub" aria-label="Facets on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/facets" title="Facets on RubyGems" aria-label="Facets on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/hashery">Hashery</a></h3>
+          <h3><a href="https://rubyworks.github.io/hashery/">Hashery</a></h3>
           <p>Hash-like classes: OpenCascade, LRUHash, Dictionary, IniHash and a dozen more.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/hashery" title="Hashery on GitHub"><img src="/qr/hashery.svg" width="68" height="68" alt="QR code for Hashery on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/hashery/" title="Hashery home page"><img src="/qr/hashery.svg" width="68" height="68" alt="QR code for the Hashery home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install hashery</code>
-      <p class="links"><a href="https://github.com/rubyworks/hashery">GitHub</a><a href="https://rubygems.org/gems/hashery">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/hashery/" title="Hashery home page" aria-label="Hashery home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/hashery" title="Hashery on GitHub" aria-label="Hashery on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/hashery" title="Hashery on RubyGems" aria-label="Hashery on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/pqueue">PQueue</a></h3>
+          <h3><a href="https://rubyworks.github.io/pqueue/">PQueue</a></h3>
           <p>A priority queue in pure Ruby.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/pqueue" title="PQueue on GitHub"><img src="/qr/pqueue.svg" width="68" height="68" alt="QR code for PQueue on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/pqueue/" title="PQueue home page"><img src="/qr/pqueue.svg" width="68" height="68" alt="QR code for the PQueue home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install pqueue</code>
-      <p class="links"><a href="https://github.com/rubyworks/pqueue">GitHub</a><a href="https://rubygems.org/gems/pqueue">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/pqueue/" title="PQueue home page" aria-label="PQueue home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/pqueue" title="PQueue on GitHub" aria-label="PQueue on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/pqueue" title="PQueue on RubyGems" aria-label="PQueue on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/radix">Radix</a></h3>
+          <h3><a href="https://rubyworks.github.io/radix/">Radix</a></h3>
           <p>Convert numbers to and from any base.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/radix" title="Radix on GitHub"><img src="/qr/radix.svg" width="68" height="68" alt="QR code for Radix on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/radix/" title="Radix home page"><img src="/qr/radix.svg" width="68" height="68" alt="QR code for the Radix home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install radix</code>
-      <p class="links"><a href="https://github.com/rubyworks/radix">GitHub</a><a href="https://rubygems.org/gems/radix">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/radix/" title="Radix home page" aria-label="Radix home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/radix" title="Radix on GitHub" aria-label="Radix on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/radix" title="Radix on RubyGems" aria-label="Radix on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
@@ -218,43 +221,43 @@ footer p { max-width: 40em; margin: 0 auto 0.5rem; }
           <h3><a href="https://github.com/rubyworks/roman">Roman</a></h3>
           <p>Roman numerals as a class.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/roman" title="Roman on GitHub"><img src="/qr/roman.svg" width="68" height="68" alt="QR code for Roman on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://github.com/rubyworks/roman" title="Roman GitHub repository"><img src="/qr/roman.svg" width="68" height="68" alt="QR code for the Roman GitHub repository" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install roman</code>
-      <p class="links"><a href="https://github.com/rubyworks/roman">GitHub</a><a href="https://rubygems.org/gems/roman">RubyGems</a></p>
+      <p class="links"><a href="https://github.com/rubyworks/roman" title="Roman on GitHub" aria-label="Roman on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/roman" title="Roman on RubyGems" aria-label="Roman on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/vanunits">VanUnits</a></h3>
+          <h3><a href="https://rubyworks.github.io/vanunits/">VanUnits</a></h3>
           <p>Units of measure as methods: <code>1.mile.to(km)</code>. Peter Vanbroekhoven&#39;s units system.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/vanunits" title="VanUnits on GitHub"><img src="/qr/vanunits.svg" width="68" height="68" alt="QR code for VanUnits on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/vanunits/" title="VanUnits home page"><img src="/qr/vanunits.svg" width="68" height="68" alt="QR code for the VanUnits home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install vanunits</code>
-      <p class="links"><a href="https://github.com/rubyworks/vanunits">GitHub</a><a href="https://rubygems.org/gems/vanunits">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/vanunits/" title="VanUnits home page" aria-label="VanUnits home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/vanunits" title="VanUnits on GitHub" aria-label="VanUnits on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/vanunits" title="VanUnits on RubyGems" aria-label="VanUnits on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/anise">Anise</a></h3>
+          <h3><a href="https://rubyworks.github.io/anise/">Anise</a></h3>
           <p>Annotations for classes and methods.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/anise" title="Anise on GitHub"><img src="/qr/anise.svg" width="68" height="68" alt="QR code for Anise on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/anise/" title="Anise home page"><img src="/qr/anise.svg" width="68" height="68" alt="QR code for the Anise home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install anise</code>
-      <p class="links"><a href="https://github.com/rubyworks/anise">GitHub</a><a href="https://rubygems.org/gems/anise">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/anise/" title="Anise home page" aria-label="Anise home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/anise" title="Anise on GitHub" aria-label="Anise on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/anise" title="Anise on RubyGems" aria-label="Anise on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/platypus">Platypus</a></h3>
+          <h3><a href="https://rubyworks.github.io/platypus/">Platypus</a></h3>
           <p>Type casting, method overloading and pseudo-types.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/platypus" title="Platypus on GitHub"><img src="/qr/platypus.svg" width="68" height="68" alt="QR code for Platypus on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/platypus/" title="Platypus home page"><img src="/qr/platypus.svg" width="68" height="68" alt="QR code for the Platypus home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install platypus</code>
-      <p class="links"><a href="https://github.com/rubyworks/platypus">GitHub</a><a href="https://rubygems.org/gems/platypus">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/platypus/" title="Platypus home page" aria-label="Platypus home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/platypus" title="Platypus on GitHub" aria-label="Platypus on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/platypus" title="Platypus on RubyGems" aria-label="Platypus on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
   </ul>
 </section>
@@ -266,57 +269,57 @@ footer p { max-width: 40em; margin: 0 auto 0.5rem; }
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/cuts">Cuts</a></h3>
+          <h3><a href="https://rubyworks.github.io/cuts/">Cuts</a></h3>
           <p>Aspect-oriented programming with cuts, transparent subclasses that wrap a class&#39;s methods.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/cuts" title="Cuts on GitHub"><img src="/qr/cuts.svg" width="68" height="68" alt="QR code for Cuts on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/cuts/" title="Cuts home page"><img src="/qr/cuts.svg" width="68" height="68" alt="QR code for the Cuts home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install cuts</code>
-      <p class="links"><a href="https://github.com/rubyworks/cuts">GitHub</a><a href="https://rubygems.org/gems/cuts">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/cuts/" title="Cuts home page" aria-label="Cuts home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/cuts" title="Cuts on GitHub" aria-label="Cuts on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/cuts" title="Cuts on RubyGems" aria-label="Cuts on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/dci">DCI</a></h3>
+          <h3><a href="https://rubyworks.github.io/dci/">DCI</a></h3>
           <p>Data, Context and Interaction, tried out in Ruby.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/dci" title="DCI on GitHub"><img src="/qr/dci.svg" width="68" height="68" alt="QR code for DCI on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/dci/" title="DCI home page"><img src="/qr/dci.svg" width="68" height="68" alt="QR code for the DCI home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install dci</code>
-      <p class="links"><a href="https://github.com/rubyworks/dci">GitHub</a><a href="https://rubygems.org/gems/dci">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/dci/" title="DCI home page" aria-label="DCI home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/dci" title="DCI on GitHub" aria-label="DCI on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/dci" title="DCI on RubyGems" aria-label="DCI on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/backload">Backload</a></h3>
+          <h3><a href="https://rubyworks.github.io/backload/">Backload</a></h3>
           <p>Callbacks for when a file is loaded or required.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/backload" title="Backload on GitHub"><img src="/qr/backload.svg" width="68" height="68" alt="QR code for Backload on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/backload/" title="Backload home page"><img src="/qr/backload.svg" width="68" height="68" alt="QR code for the Backload home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install backload</code>
-      <p class="links"><a href="https://github.com/rubyworks/backload">GitHub</a><a href="https://rubygems.org/gems/backload">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/backload/" title="Backload home page" aria-label="Backload home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/backload" title="Backload on GitHub" aria-label="Backload on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/backload" title="Backload on RubyGems" aria-label="Backload on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/autoreload">AutoReload</a></h3>
+          <h3><a href="https://rubyworks.github.io/autoreload/">AutoReload</a></h3>
           <p>Reloads libraries when their files change.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/autoreload" title="AutoReload on GitHub"><img src="/qr/autoreload.svg" width="68" height="68" alt="QR code for AutoReload on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/autoreload/" title="AutoReload home page"><img src="/qr/autoreload.svg" width="68" height="68" alt="QR code for the AutoReload home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install autoreload</code>
-      <p class="links"><a href="https://github.com/rubyworks/autoreload">GitHub</a><a href="https://rubygems.org/gems/autoreload">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/autoreload/" title="AutoReload home page" aria-label="AutoReload home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/autoreload" title="AutoReload on GitHub" aria-label="AutoReload on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/autoreload" title="AutoReload on RubyGems" aria-label="AutoReload on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/main_like_module">Main Like Module</a></h3>
+          <h3><a href="https://rubyworks.github.io/main_like_module/">Main Like Module</a></h3>
           <p>Gives the top-level object the module methods it lacks.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/main_like_module" title="Main Like Module on GitHub"><img src="/qr/main_like_module.svg" width="68" height="68" alt="QR code for Main Like Module on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/main_like_module/" title="Main Like Module home page"><img src="/qr/main_like_module.svg" width="68" height="68" alt="QR code for the Main Like Module home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install main_like_module</code>
-      <p class="links"><a href="https://github.com/rubyworks/main_like_module">GitHub</a><a href="https://rubygems.org/gems/main_like_module">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/main_like_module/" title="Main Like Module home page" aria-label="Main Like Module home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/main_like_module" title="Main Like Module on GitHub" aria-label="Main Like Module on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/main_like_module" title="Main Like Module on RubyGems" aria-label="Main Like Module on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
   </ul>
 </section>
@@ -328,13 +331,13 @@ footer p { max-width: 40em; margin: 0 auto 0.5rem; }
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/rubytest">Rubytest</a></h3>
+          <h3><a href="https://rubyworks.github.io/rubytest/">Rubytest</a></h3>
           <p>The harness: anything that responds to <code>call</code> is a test.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/rubytest" title="Rubytest on GitHub"><img src="/qr/rubytest.svg" width="68" height="68" alt="QR code for Rubytest on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/rubytest/" title="Rubytest home page"><img src="/qr/rubytest.svg" width="68" height="68" alt="QR code for the Rubytest home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install rubytest</code>
-      <p class="links"><a href="https://github.com/rubyworks/rubytest">GitHub</a><a href="https://rubygems.org/gems/rubytest">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/rubytest/" title="Rubytest home page" aria-label="Rubytest home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/rubytest" title="Rubytest on GitHub" aria-label="Rubytest on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/rubytest" title="Rubytest on RubyGems" aria-label="Rubytest on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
@@ -342,65 +345,65 @@ footer p { max-width: 40em; margin: 0 auto 0.5rem; }
           <h3><a href="https://github.com/rubyworks/spectrum">Spectrum</a></h3>
           <p>Test cases, specifications and features for Rubytest.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/spectrum" title="Spectrum on GitHub"><img src="/qr/spectrum.svg" width="68" height="68" alt="QR code for Spectrum on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://github.com/rubyworks/spectrum" title="Spectrum GitHub repository"><img src="/qr/spectrum.svg" width="68" height="68" alt="QR code for the Spectrum GitHub repository" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install spectrum</code>
-      <p class="links"><a href="https://github.com/rubyworks/spectrum">GitHub</a><a href="https://rubygems.org/gems/spectrum">RubyGems</a></p>
+      <p class="links"><a href="https://github.com/rubyworks/spectrum" title="Spectrum on GitHub" aria-label="Spectrum on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/spectrum" title="Spectrum on RubyGems" aria-label="Spectrum on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/lemon">Lemon</a></h3>
+          <h3><a href="https://rubyworks.github.io/lemon/">Lemon</a></h3>
           <p>Unit tests arranged by class and method.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/lemon" title="Lemon on GitHub"><img src="/qr/lemon.svg" width="68" height="68" alt="QR code for Lemon on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/lemon/" title="Lemon home page"><img src="/qr/lemon.svg" width="68" height="68" alt="QR code for the Lemon home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install lemon</code>
-      <p class="links"><a href="https://github.com/rubyworks/lemon">GitHub</a><a href="https://rubygems.org/gems/lemon">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/lemon/" title="Lemon home page" aria-label="Lemon home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/lemon" title="Lemon on GitHub" aria-label="Lemon on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/lemon" title="Lemon on RubyGems" aria-label="Lemon on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/qed">QED</a></h3>
+          <h3><a href="https://rubyworks.github.io/qed/">QED</a></h3>
           <p>Documentation that runs: demos written in Markdown and checked as tests.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/qed" title="QED on GitHub"><img src="/qr/qed.svg" width="68" height="68" alt="QR code for QED on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/qed/" title="QED home page"><img src="/qr/qed.svg" width="68" height="68" alt="QR code for the QED home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install qed</code>
-      <p class="links"><a href="https://github.com/rubyworks/qed">GitHub</a><a href="https://rubygems.org/gems/qed">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/qed/" title="QED home page" aria-label="QED home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/qed" title="QED on GitHub" aria-label="QED on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/qed" title="QED on RubyGems" aria-label="QED on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/ae">AE</a></h3>
+          <h3><a href="https://rubyworks.github.io/ae/">AE</a></h3>
           <p>Assertions that read as expressions: <code>x.assert == y</code>.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/ae" title="AE on GitHub"><img src="/qr/ae.svg" width="68" height="68" alt="QR code for AE on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/ae/" title="AE home page"><img src="/qr/ae.svg" width="68" height="68" alt="QR code for the AE home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install ae</code>
-      <p class="links"><a href="https://github.com/rubyworks/ae">GitHub</a><a href="https://rubygems.org/gems/ae">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/ae/" title="AE home page" aria-label="AE home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/ae" title="AE on GitHub" aria-label="AE on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/ae" title="AE on RubyGems" aria-label="AE on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/assay">Assay</a></h3>
+          <h3><a href="https://rubyworks.github.io/assay/">Assay</a></h3>
           <p>Assertions as classes.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/assay" title="Assay on GitHub"><img src="/qr/assay.svg" width="68" height="68" alt="QR code for Assay on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/assay/" title="Assay home page"><img src="/qr/assay.svg" width="68" height="68" alt="QR code for the Assay home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install assay</code>
-      <p class="links"><a href="https://github.com/rubyworks/assay">GitHub</a><a href="https://rubygems.org/gems/assay">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/assay/" title="Assay home page" aria-label="Assay home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/assay" title="Assay on GitHub" aria-label="Assay on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/assay" title="Assay on RubyGems" aria-label="Assay on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/brass">BRASS</a></h3>
+          <h3><a href="https://rubyworks.github.io/brass/">BRASS</a></h3>
           <p>The bare assertion standard the other frameworks share.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/brass" title="BRASS on GitHub"><img src="/qr/brass.svg" width="68" height="68" alt="QR code for BRASS on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/brass/" title="BRASS home page"><img src="/qr/brass.svg" width="68" height="68" alt="QR code for the BRASS home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install brass</code>
-      <p class="links"><a href="https://github.com/rubyworks/brass">GitHub</a><a href="https://rubygems.org/gems/brass">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/brass/" title="BRASS home page" aria-label="BRASS home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/brass" title="BRASS on GitHub" aria-label="BRASS on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/brass" title="BRASS on RubyGems" aria-label="BRASS on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
@@ -408,43 +411,43 @@ footer p { max-width: 40em; margin: 0 auto 0.5rem; }
           <h3><a href="https://github.com/rubyworks/be">Be</a></h3>
           <p>Expectations in the <code>should be</code> style.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/be" title="Be on GitHub"><img src="/qr/be.svg" width="68" height="68" alt="QR code for Be on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://github.com/rubyworks/be" title="Be GitHub repository"><img src="/qr/be.svg" width="68" height="68" alt="QR code for the Be GitHub repository" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install be</code>
-      <p class="links"><a href="https://github.com/rubyworks/be">GitHub</a><a href="https://rubygems.org/gems/be">RubyGems</a></p>
+      <p class="links"><a href="https://github.com/rubyworks/be" title="Be on GitHub" aria-label="Be on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/be" title="Be on RubyGems" aria-label="Be on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/tapout">Tapout</a></h3>
+          <h3><a href="https://rubyworks.github.io/tapout/">Tapout</a></h3>
           <p>Reads TAP-Y and TAP-J test output and reports it in a format you choose.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/tapout" title="Tapout on GitHub"><img src="/qr/tapout.svg" width="68" height="68" alt="QR code for Tapout on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/tapout/" title="Tapout home page"><img src="/qr/tapout.svg" width="68" height="68" alt="QR code for the Tapout home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install tapout</code>
-      <p class="links"><a href="https://github.com/rubyworks/tapout">GitHub</a><a href="https://rubygems.org/gems/tapout">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/tapout/" title="Tapout home page" aria-label="Tapout home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/tapout" title="Tapout on GitHub" aria-label="Tapout on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/tapout" title="Tapout on RubyGems" aria-label="Tapout on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/minitap">Minitap</a></h3>
+          <h3><a href="https://rubyworks.github.io/minitap/">Minitap</a></h3>
           <p>TAP-Y and TAP-J output for Minitest.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/minitap" title="Minitap on GitHub"><img src="/qr/minitap.svg" width="68" height="68" alt="QR code for Minitap on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/minitap/" title="Minitap home page"><img src="/qr/minitap.svg" width="68" height="68" alt="QR code for the Minitap home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install minitap</code>
-      <p class="links"><a href="https://github.com/rubyworks/minitap">GitHub</a><a href="https://rubygems.org/gems/minitap">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/minitap/" title="Minitap home page" aria-label="Minitap home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/minitap" title="Minitap on GitHub" aria-label="Minitap on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/minitap" title="Minitap on RubyGems" aria-label="Minitap on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/rspec-ontap">RSpec On Tap</a></h3>
+          <h3><a href="https://rubyworks.github.io/rspec-ontap/">RSpec On Tap</a></h3>
           <p>TAP-Y and TAP-J output for RSpec.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/rspec-ontap" title="RSpec On Tap on GitHub"><img src="/qr/rspec-ontap.svg" width="68" height="68" alt="QR code for RSpec On Tap on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/rspec-ontap/" title="RSpec On Tap home page"><img src="/qr/rspec-ontap.svg" width="68" height="68" alt="QR code for the RSpec On Tap home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install rspec-ontap</code>
-      <p class="links"><a href="https://github.com/rubyworks/rspec-ontap">GitHub</a><a href="https://rubygems.org/gems/rspec-ontap">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/rspec-ontap/" title="RSpec On Tap home page" aria-label="RSpec On Tap home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/rspec-ontap" title="RSpec On Tap on GitHub" aria-label="RSpec On Tap on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/rspec-ontap" title="RSpec On Tap on RubyGems" aria-label="RSpec On Tap on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
   </ul>
 </section>
@@ -456,13 +459,13 @@ footer p { max-width: 40em; margin: 0 auto 0.5rem; }
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/ansi">ANSI</a></h3>
+          <h3><a href="https://rubyworks.github.io/ansi/">ANSI</a></h3>
           <p>ANSI colours, progress bars, tables and other terminal output.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/ansi" title="ANSI on GitHub"><img src="/qr/ansi.svg" width="68" height="68" alt="QR code for ANSI on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/ansi/" title="ANSI home page"><img src="/qr/ansi.svg" width="68" height="68" alt="QR code for the ANSI home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install ansi</code>
-      <p class="links"><a href="https://github.com/rubyworks/ansi">GitHub</a><a href="https://rubygems.org/gems/ansi">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/ansi/" title="ANSI home page" aria-label="ANSI home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/ansi" title="ANSI on GitHub" aria-label="ANSI on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/ansi" title="ANSI on RubyGems" aria-label="ANSI on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
@@ -470,32 +473,32 @@ footer p { max-width: 40em; margin: 0 auto 0.5rem; }
           <h3><a href="https://github.com/rubyworks/clik">CLIK</a></h3>
           <p>Command-line options in a few lines, with <code>Kernel#cli</code>.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/clik" title="CLIK on GitHub"><img src="/qr/clik.svg" width="68" height="68" alt="QR code for CLIK on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://github.com/rubyworks/clik" title="CLIK GitHub repository"><img src="/qr/clik.svg" width="68" height="68" alt="QR code for the CLIK GitHub repository" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install clik</code>
-      <p class="links"><a href="https://github.com/rubyworks/clik">GitHub</a><a href="https://rubygems.org/gems/clik">RubyGems</a></p>
+      <p class="links"><a href="https://github.com/rubyworks/clik" title="CLIK on GitHub" aria-label="CLIK on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/clik" title="CLIK on RubyGems" aria-label="CLIK on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/executable">Executable</a></h3>
+          <h3><a href="https://rubyworks.github.io/executable/">Executable</a></h3>
           <p>Turns any class into a command-line interface.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/executable" title="Executable on GitHub"><img src="/qr/executable.svg" width="68" height="68" alt="QR code for Executable on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/executable/" title="Executable home page"><img src="/qr/executable.svg" width="68" height="68" alt="QR code for the Executable home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install executable</code>
-      <p class="links"><a href="https://github.com/rubyworks/executable">GitHub</a><a href="https://rubygems.org/gems/executable">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/executable/" title="Executable home page" aria-label="Executable home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/executable" title="Executable on GitHub" aria-label="Executable on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/executable" title="Executable on RubyGems" aria-label="Executable on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/ratch">Ratch</a></h3>
+          <h3><a href="https://rubyworks.github.io/ratch/">Ratch</a></h3>
           <p>Shell-style batch scripts in Ruby.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/ratch" title="Ratch on GitHub"><img src="/qr/ratch.svg" width="68" height="68" alt="QR code for Ratch on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/ratch/" title="Ratch home page"><img src="/qr/ratch.svg" width="68" height="68" alt="QR code for the Ratch home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install ratch</code>
-      <p class="links"><a href="https://github.com/rubyworks/ratch">GitHub</a><a href="https://rubygems.org/gems/ratch">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/ratch/" title="Ratch home page" aria-label="Ratch home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/ratch" title="Ratch on GitHub" aria-label="Ratch on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/ratch" title="Ratch on RubyGems" aria-label="Ratch on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
   </ul>
 </section>
@@ -507,46 +510,46 @@ footer p { max-width: 40em; margin: 0 auto 0.5rem; }
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/dnote">DNote</a></h3>
+          <h3><a href="https://rubyworks.github.io/dnote/">DNote</a></h3>
           <p>Collects TODO, FIXME and other developer notes from source code.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/dnote" title="DNote on GitHub"><img src="/qr/dnote.svg" width="68" height="68" alt="QR code for DNote on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/dnote/" title="DNote home page"><img src="/qr/dnote.svg" width="68" height="68" alt="QR code for the DNote home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install dnote</code>
-      <p class="links"><a href="https://github.com/rubyworks/dnote">GitHub</a><a href="https://rubygems.org/gems/dnote">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/dnote/" title="DNote home page" aria-label="DNote home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/dnote" title="DNote on GitHub" aria-label="DNote on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/dnote" title="DNote on RubyGems" aria-label="DNote on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/vclog">VCLog</a></h3>
+          <h3><a href="https://rubyworks.github.io/vclog/">VCLog</a></h3>
           <p>Writes changelogs and release histories from version control.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/vclog" title="VCLog on GitHub"><img src="/qr/vclog.svg" width="68" height="68" alt="QR code for VCLog on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/vclog/" title="VCLog home page"><img src="/qr/vclog.svg" width="68" height="68" alt="QR code for the VCLog home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install vclog</code>
-      <p class="links"><a href="https://github.com/rubyworks/vclog">GitHub</a><a href="https://rubygems.org/gems/vclog">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/vclog/" title="VCLog home page" aria-label="VCLog home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/vclog" title="VCLog on GitHub" aria-label="VCLog on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/vclog" title="VCLog on RubyGems" aria-label="VCLog on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/tomparse">TomParse</a></h3>
+          <h3><a href="https://rubyworks.github.io/tomparse/">TomParse</a></h3>
           <p>A parser for TomDoc comments.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/tomparse" title="TomParse on GitHub"><img src="/qr/tomparse.svg" width="68" height="68" alt="QR code for TomParse on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/tomparse/" title="TomParse home page"><img src="/qr/tomparse.svg" width="68" height="68" alt="QR code for the TomParse home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install tomparse</code>
-      <p class="links"><a href="https://github.com/rubyworks/tomparse">GitHub</a><a href="https://rubygems.org/gems/tomparse">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/tomparse/" title="TomParse home page" aria-label="TomParse home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/tomparse" title="TomParse on GitHub" aria-label="TomParse on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/tomparse" title="TomParse on RubyGems" aria-label="TomParse on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="https://github.com/rubyworks/yard-tomdoc">YARD TomDoc</a></h3>
+          <h3><a href="https://rubyworks.github.io/yard-tomdoc/">YARD TomDoc</a></h3>
           <p>TomDoc syntax for YARD.</p>
         </div>
-        <a class="qr" href="https://github.com/rubyworks/yard-tomdoc" title="YARD TomDoc on GitHub"><img src="/qr/yard-tomdoc.svg" width="68" height="68" alt="QR code for YARD TomDoc on GitHub" loading="lazy"></a>
+        <a class="qr" href="https://rubyworks.github.io/yard-tomdoc/" title="YARD TomDoc home page"><img src="/qr/yard-tomdoc.svg" width="68" height="68" alt="QR code for the YARD TomDoc home page" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install yard-tomdoc</code>
-      <p class="links"><a href="https://github.com/rubyworks/yard-tomdoc">GitHub</a><a href="https://rubygems.org/gems/yard-tomdoc">RubyGems</a></p>
+      <p class="links"><a href="https://rubyworks.github.io/yard-tomdoc/" title="YARD TomDoc home page" aria-label="YARD TomDoc home page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.47 3.841a.75.75 0 0 1 1.06 0l8.69 8.69a.75.75 0 1 0 1.06-1.061l-8.689-8.69a2.25 2.25 0 0 0-3.182 0l-8.69 8.69a.75.75 0 1 0 1.061 1.06l8.69-8.689Z" /> <path d="m12 5.432 8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 0-.75-.75h-3a.75.75 0 0 0-.75.75V21a.75.75 0 0 1-.75.75H5.625a1.875 1.875 0 0 1-1.875-1.875v-6.198a2.29 2.29 0 0 0 .091-.086L12 5.432Z" /></svg></a><a href="https://github.com/rubyworks/yard-tomdoc" title="YARD TomDoc on GitHub" aria-label="YARD TomDoc on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg></a><a href="https://rubygems.org/gems/yard-tomdoc" title="YARD TomDoc on RubyGems" aria-label="YARD TomDoc on RubyGems"><svg viewBox="0 0 200 200" fill="currentColor" aria-hidden="true"><g id="Logo"> <polygon points="68.8,69.9 68.7,69.8 46.5,92 100.4,145.8 122.6,123.7 154.3,92 132.1,69.8 132.1,69.7 68.7,69.7 "/> <path d="M100.2,10.6l-78.5,45v90l78.5,45l78.5-45v-90L100.2,10.6z M163.7,137l-63.5,36.6L36.7,137V64l63.5-36.6 L163.7,64V137z"/> </g></svg></a></p>
     </li>
   </ul>
 </section>

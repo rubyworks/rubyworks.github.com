@@ -142,8 +142,11 @@ h3 a:hover { color: var(--ruby); text-decoration: underline; }
   user-select: all;
 }
 
-.links { margin: 0.75rem 0 0; font-size: 0.9rem; }
-.links a + a { margin-left: 1rem; }
+.card .links { display: flex; gap: 0.9rem; margin: 0.9rem 0 0; }
+.links a { display: block; color: var(--quiet); line-height: 0; }
+.links a:hover { color: var(--ruby); }
+.links svg { display: block; width: 1.4rem; height: 1.4rem; }
+.links a:last-child svg { width: 1.8rem; height: 1.8rem; margin: -0.2rem; }
 
 footer {
   padding: 2rem 0 4rem;

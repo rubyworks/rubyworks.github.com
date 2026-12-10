@@ -13,7 +13,13 @@ rebuild the page and the QR codes:
 
 This writes `index.html`, `404.html` and `qr/*.svg`; commit them along
 with `gems.yml`. It needs the `qrencode` program. The page's layout and
-styles are in `build.rb`.
+styles are in `build.rb`, and the icons on the cards are read from
+`assets/`.
+
+Each card links to the project's home page (`rubyworks.github.io/NAME/`),
+its GitHub repository and its RubyGems page, and its QR code points to
+the home page. A gem with no home page has `home: false` in `gems.yml`;
+its QR code points to GitHub instead.
 
 ## Credits
 

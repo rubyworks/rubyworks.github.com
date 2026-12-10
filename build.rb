@@ -3,7 +3,8 @@
 #
 #   ruby build.rb
 #
-# Needs the `qrencode` program for the QR codes.
+# Needs the `qrencode` program for the QR codes. The icons on the cards
+# are read from assets/.
 
 require "yaml"
 require "cgi"
@@ -26,10 +27,29 @@ def repo(name)
   "https://github.com/rubyworks/#{name}"
 end
 
-def qr(name)
+# The project's own site, or nil when gems.yml says `home: false`.
+def home(name, entry)
+  "https://rubyworks.github.io/#{name}/" unless entry["home"] == false
+end
+
+# Reads an icon from assets/ for use inline, so it takes the link's colour.
+def icon(path)
+  svg   = File.read(File.join(ROOT, "assets", path))
+  box   = svg[/viewBox="([^"]+)"/, 1]
+  inner = svg[/<svg[^>]*>(.*)<\/svg>/m, 1].gsub(/\s+/, " ").gsub(/ fill="#[0-9a-fA-F]+"/, "").strip
+  %(<svg viewBox="#{box}" fill="currentColor" aria-hidden="true">#{inner}</svg>)
+end
+
+ICONS = {
+  home:     icon("home.svg"),
+  github:   icon("github.svg"),
+  rubygems: icon("rubygems/rubygems_logo.svg")
+}
+
+def qr(name, url)
   file = File.join(ROOT, "qr", "#{name}.svg")
   ok = system("qrencode", "-t", "SVG", "--svg-path", "-l", "L", "-m", "0", "-s", "4",
-              "--foreground=#{INK}", "--background=ffffff", "-o", file, repo(name))
+              "--foreground=#{INK}", "--background=ffffff", "-o", file, url)
   abort "qrencode failed for #{name}" unless ok
 end
 
@@ -169,8 +189,11 @@ STYLE = <<~CSS
     user-select: all;
   }
 
-  .links { margin: 0.75rem 0 0; font-size: 0.9rem; }
-  .links a + a { margin-left: 1rem; }
+  .card .links { display: flex; gap: 0.9rem; margin: 0.9rem 0 0; }
+  .links a { display: block; color: var(--quiet); line-height: 0; }
+  .links a:hover { color: var(--ruby); }
+  .links svg { display: block; width: 1.4rem; height: 1.4rem; }
+  .links a:last-child svg { width: 1.8rem; height: 1.8rem; margin: -0.2rem; }
 
   footer {
     padding: 2rem 0 4rem;
@@ -212,21 +235,30 @@ def page(title, body)
   HTML
 end
 
+def link(url, kind, label)
+  %(<a href="#{url}" title="#{h(label)}" aria-label="#{h(label)}">#{ICONS[kind]}</a>)
+end
+
 def card(name, entry)
-  entry = { "about" => entry } if entry.is_a?(String)
   title = entry["title"] || name.capitalize
-  description = entry["about"]
+  site  = home(name, entry)
+  main  = site || repo(name)
+  where = site ? "home page" : "GitHub repository"
+  links = []
+  links << link(site, :home, "#{title} home page") if site
+  links << link(repo(name), :github, "#{title} on GitHub")
+  links << link("https://rubygems.org/gems/#{name}", :rubygems, "#{title} on RubyGems")
   <<~HTML
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="#{repo(name)}">#{h(title)}</a></h3>
-          <p>#{prose(description)}</p>
+          <h3><a href="#{main}">#{h(title)}</a></h3>
+          <p>#{prose(entry["about"])}</p>
         </div>
-        <a class="qr" href="#{repo(name)}" title="#{h(title)} on GitHub"><img src="/qr/#{name}.svg" width="68" height="68" alt="QR code for #{h(title)} on GitHub" loading="lazy"></a>
+        <a class="qr" href="#{main}" title="#{h(title)} #{where}"><img src="/qr/#{name}.svg" width="68" height="68" alt="QR code for the #{h(title)} #{where}" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install #{h(name)}</code>
-      <p class="links"><a href="#{repo(name)}">GitHub</a><a href="https://rubygems.org/gems/#{name}">RubyGems</a></p>
+      <p class="links">#{links.join}</p>
     </li>
   HTML
 end
@@ -238,7 +270,8 @@ FileUtils.mkdir_p(File.join(ROOT, "qr"))
 
 sections = GROUPS.map do |group|
   cards = group["gems"].map do |name, entry|
-    qr(name)
+    entry = { "about" => entry } if entry.is_a?(String)
+    qr(name, home(name, entry) || repo(name))
     card(name, entry)
   end
   <<~HTML
