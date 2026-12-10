@@ -127,12 +127,14 @@ STYLE = <<~CSS
 
   .mark { width: 3.5rem; height: 3.5rem; }
 
+  nav { padding: 0 0 clamp(1.5rem, 4vw, 3rem); }
+
   nav ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.5rem clamp(1rem, 3vw, 2.25rem);
-    margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
+    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -339,10 +341,12 @@ end
 
 index = page("Rubyworks", <<~HTML)
   <header>
-    <nav aria-label="Groups"><ul>#{menu.join}</ul></nav>
+    #{MARK}
     <h1>Rubyworks</h1>
     <p class="about">Open-source Ruby gems by Thomas Sawyer and contributors. Some were first written for Ruby 1.8, and all are still maintained.</p>
   </header>
+
+  <nav aria-label="Groups"><ul>#{menu.join}</ul></nav>
 
   <main>
 

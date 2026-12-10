@@ -56,12 +56,14 @@ header { padding: clamp(3rem, 8vw, 6rem) 0 clamp(1.5rem, 4vw, 3rem); }
 
 .mark { width: 3.5rem; height: 3.5rem; }
 
+nav { padding: 0 0 clamp(1.5rem, 4vw, 3rem); }
+
 nav ul {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem clamp(1rem, 3vw, 2.25rem);
-  margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -185,10 +187,12 @@ footer a:hover { color: var(--ruby); }
 <body>
 
 <header>
-  <nav aria-label="Groups"><ul><li><a href="#ruby" style="--stone: #f2496b"><svg class="gem" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#f2496b"/><path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/><path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/><path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/><path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/><path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/></svg>Core</a></li><li><a href="#sapphire" style="--stone: #5b8cff"><svg class="gem" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#5b8cff"/><path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/><path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/><path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/><path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/><path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/></svg>Language</a></li><li><a href="#emerald" style="--stone: #2fbf84"><svg class="gem" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#2fbf84"/><path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/><path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/><path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/><path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/><path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/></svg>Testing</a></li><li><a href="#amethyst" style="--stone: #a978f0"><svg class="gem" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#a978f0"/><path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/><path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/><path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/><path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/><path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/></svg>Command line</a></li><li><a href="#topaz" style="--stone: #f58a3d"><svg class="gem" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#f58a3d"/><path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/><path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/><path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/><path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/><path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/></svg>Docs</a></li></ul></nav>
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#f2496b"/><path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/><path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/><path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/><path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/><path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/></svg>
   <h1>Rubyworks</h1>
   <p class="about">Open-source Ruby gems by Thomas Sawyer and contributors. Some were first written for Ruby 1.8, and all are still maintained.</p>
 </header>
+
+<nav aria-label="Groups"><ul><li><a href="#ruby" style="--stone: #f2496b"><svg class="gem" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#f2496b"/><path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/><path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/><path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/><path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/><path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/></svg>Core</a></li><li><a href="#sapphire" style="--stone: #5b8cff"><svg class="gem" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#5b8cff"/><path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/><path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/><path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/><path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/><path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/></svg>Language</a></li><li><a href="#emerald" style="--stone: #2fbf84"><svg class="gem" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#2fbf84"/><path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/><path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/><path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/><path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/><path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/></svg>Testing</a></li><li><a href="#amethyst" style="--stone: #a978f0"><svg class="gem" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#a978f0"/><path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/><path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/><path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/><path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/><path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/></svg>Command line</a></li><li><a href="#topaz" style="--stone: #f58a3d"><svg class="gem" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#f58a3d"/><path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/><path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/><path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/><path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/><path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/></svg>Docs</a></li></ul></nav>
 
 <main>
 
