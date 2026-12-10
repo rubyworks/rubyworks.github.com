@@ -222,15 +222,18 @@ def page(title, body)
   HTML
 end
 
-def card(name, description)
+def card(name, entry)
+  entry = { "about" => entry } if entry.is_a?(String)
+  title = entry["title"] || name.capitalize
+  description = entry["about"]
   <<~HTML
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="#{repo(name)}">#{h(name)}</a></h3>
+          <h3><a href="#{repo(name)}">#{h(title)}</a></h3>
           <p>#{prose(description)}</p>
         </div>
-        <a class="qr" href="#{repo(name)}" title="#{h(name)} on GitHub"><img src="/qr/#{name}.svg" width="68" height="68" alt="QR code for #{h(name)} on GitHub" loading="lazy"></a>
+        <a class="qr" href="#{repo(name)}" title="#{h(title)} on GitHub"><img src="/qr/#{name}.svg" width="68" height="68" alt="QR code for #{h(title)} on GitHub" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install #{h(name)}</code>
       <p class="links"><a href="#{repo(name)}">GitHub</a><a href="https://rubygems.org/gems/#{name}">RubyGems</a></p>
@@ -244,9 +247,9 @@ FileUtils.rm_rf(File.join(ROOT, "qr"))
 FileUtils.mkdir_p(File.join(ROOT, "qr"))
 
 sections = GROUPS.map do |group|
-  cards = group["gems"].map do |name, description|
+  cards = group["gems"].map do |name, entry|
     qr(name)
-    card(name, description)
+    card(name, entry)
   end
   <<~HTML
     <section>
