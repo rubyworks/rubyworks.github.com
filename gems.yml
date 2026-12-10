@@ -2,10 +2,15 @@
 #
 #   ruby build.rb
 #
+# Each group has a `short` name for the row of gems at the top, and a
+# `stone` that sets its colour (see STONES in build.rb).
+#
 # A card's title is the gem's name capitalized, unless a `title` is given.
 # Its home page is https://rubyworks.github.io/NAME/, unless `home: false`.
 #
 - group: Core extensions and data
+  short: Core
+  stone: ruby
   about: More methods for Ruby's own classes, and a few classes it doesn't have.
   gems:
     facets: Hundreds of extra methods for String, Array, Hash and the rest of the core, each loadable on its own.
@@ -24,6 +29,8 @@
     platypus: Type casting, method overloading and pseudo-types.
 
 - group: Ways of writing Ruby
+  short: Language
+  stone: sapphire
   about: Experiments with the language itself.
   gems:
     cuts: Aspect-oriented programming with cuts, transparent subclasses that wrap a class's methods.
@@ -39,6 +46,8 @@
       about: Gives the top-level object the module methods it lacks.
 
 - group: Testing
+  short: Testing
+  stone: emerald
   about: A test harness built from small parts that work together or alone.
   gems:
     rubytest: "The harness: anything that responds to `call` is a test."
@@ -66,6 +75,8 @@
       about: TAP-Y and TAP-J output for RSpec.
 
 - group: Command line
+  short: Command line
+  stone: amethyst
   about: For programs that run in a terminal.
   gems:
     ansi:
@@ -79,6 +90,8 @@
     ratch: Shell-style batch scripts in Ruby.
 
 - group: Documentation and releases
+  short: Docs
+  stone: topaz
   about: Tools for looking after a project.
   gems:
     dnote:

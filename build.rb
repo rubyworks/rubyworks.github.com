@@ -53,6 +53,29 @@ def qr(name, url)
   abort "qrencode failed for #{name}" unless ok
 end
 
+# Each group's colour. The names are the `stone` values in gems.yml.
+STONES = {
+  "ruby"     => "#c0143c",
+  "sapphire" => "#1f4fc9",
+  "emerald"  => "#0b8457",
+  "amethyst" => "#7b36c2",
+  "topaz"    => "#c8580c"
+}
+
+# A cut gem: the colour, with lighter crown facets and a darker pavilion.
+def gem(color, css = "gem")
+  <<~SVG.gsub(/\n\s*/, "")
+    <svg class="#{css}" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M9 4h14l7 8-14 17L2 12z" fill="#{color}"/>
+      <path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/>
+      <path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/>
+      <path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/>
+      <path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/>
+      <path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/>
+    </svg>
+  SVG
+end
+
 STYLE = <<~CSS
   @font-face {
     font-family: "Schibsted Grotesk";
@@ -89,7 +112,7 @@ STYLE = <<~CSS
 
   a { color: var(--ruby); text-underline-offset: 0.18em; }
   a:focus-visible, code[tabindex]:focus-visible {
-    outline: 2px solid var(--ruby);
+    outline: 2px solid var(--stone, var(--ruby));
     outline-offset: 3px;
     border-radius: 3px;
   }
@@ -102,6 +125,30 @@ STYLE = <<~CSS
   header { padding: clamp(3rem, 8vw, 6rem) 0 clamp(1.5rem, 4vw, 3rem); }
 
   .mark { width: 3.5rem; height: 3.5rem; }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem clamp(1rem, 3vw, 2.25rem);
+    margin: 0 0 clamp(1.75rem, 4vw, 2.75rem);
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--quiet);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  nav a:hover { color: var(--stone); }
+  nav .gem { width: 2.75rem; height: 2.75rem; }
 
   h1 {
     margin: 0.75rem 0 0;
@@ -118,7 +165,9 @@ STYLE = <<~CSS
     color: var(--quiet);
   }
 
-  section { padding: clamp(1.75rem, 4vw, 3rem) 0; }
+  section { padding: clamp(2rem, 5vw, 3.5rem) 0; }
+
+  section > .gem { display: block; width: 2.25rem; height: 2.25rem; margin: 0 auto 0.6rem; }
 
   h2 {
     margin: 0;
@@ -146,6 +195,7 @@ STYLE = <<~CSS
     padding: 1.25rem;
     background: var(--card);
     border: 1px solid var(--edge);
+    border-top: 4px solid var(--stone);
     border-radius: 10px;
     text-align: left;
   }
@@ -168,7 +218,7 @@ STYLE = <<~CSS
   }
 
   h3 a { color: var(--ink); text-decoration: none; }
-  h3 a:hover { color: var(--ruby); text-decoration: underline; }
+  h3 a:hover { color: var(--stone); text-decoration: underline; }
 
   .card p { margin: 0.4rem 0 0; color: var(--quiet); font-size: 0.95rem; }
   .card p code { color: var(--ink); }
@@ -187,7 +237,7 @@ STYLE = <<~CSS
 
   .card .links { display: flex; gap: 0.9rem; margin: 0.9rem 0 0; }
   .links a { display: block; color: var(--quiet); line-height: 0; }
-  .links a:hover { color: var(--ruby); }
+  .links a:hover { color: var(--stone); }
   .links svg { display: block; width: 1.4rem; height: 1.4rem; }
   .links a:last-child svg { width: 1.56rem; height: 1.56rem; margin: -0.08rem; }
 
@@ -200,13 +250,10 @@ STYLE = <<~CSS
   footer p { margin: 0 0 0.5rem; }
 CSS
 
-MARK = <<~SVG.strip
-  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#b0123f"/><path d="M9 4l7 8 7-8M2 12h28M16 12v17" stroke="#f3f2f7" stroke-width="1.4" fill="none"/></svg>
-SVG
+MARK = gem(STONES["ruby"], "mark")
 
-ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E" \
-       "%3Cpath d='M9 4h14l7 8-14 17L2 12z' fill='%23b0123f'/%3E" \
-       "%3Cpath d='M9 4l7 8 7-8M2 12h28M16 12v17' stroke='%23f3f2f7' stroke-width='1.4' fill='none'/%3E%3C/svg%3E"
+ICON = "data:image/svg+xml," + gem(STONES["ruby"]).sub(' class="gem"', ' xmlns="http://www.w3.org/2000/svg"')
+         .gsub(" aria-hidden=\"true\"", "").gsub('"', "'").gsub("#", "%23").gsub("<", "%3C").gsub(">", "%3E")
 
 def page(title, body)
   <<~HTML
@@ -271,7 +318,8 @@ sections = GROUPS.map do |group|
     card(name, entry)
   end
   <<~HTML
-    <section>
+    <section id="#{group["stone"]}" style="--stone: #{STONES.fetch(group["stone"])}">
+      #{gem(STONES.fetch(group["stone"]))}
       <h2>#{h(group["group"])}</h2>
       <p class="blurb">#{h(group["about"])}</p>
       <ul class="cards">
@@ -281,9 +329,14 @@ sections = GROUPS.map do |group|
   HTML
 end
 
+menu = GROUPS.map do |group|
+  stone = group["stone"]
+  %(<li><a href="##{stone}" style="--stone: #{STONES.fetch(stone)}">#{gem(STONES.fetch(stone))}#{h(group["short"])}</a></li>)
+end
+
 index = page("Rubyworks", <<~HTML)
   <header>
-    #{MARK}
+    <nav aria-label="Groups"><ul>#{menu.join}</ul></nav>
     <h1>Rubyworks</h1>
     <p class="about">Open-source Ruby gems by Thomas Sawyer and contributors. Some were first written for Ruby 1.8, and all are still maintained.</p>
   </header>
