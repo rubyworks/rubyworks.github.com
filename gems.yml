@@ -75,7 +75,7 @@
       about: TAP-Y and TAP-J output for RSpec.
 
 - group: Command line
-  short: Command line
+  short: Shell
   stone: amethyst
   about: For programs that run in a terminal.
   gems:
