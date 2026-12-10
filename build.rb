@@ -28,7 +28,7 @@ end
 
 def qr(name)
   file = File.join(ROOT, "qr", "#{name}.svg")
-  ok = system("qrencode", "-t", "SVG", "-l", "L", "-m", "0", "-s", "4",
+  ok = system("qrencode", "-t", "SVG", "--svg-path", "-l", "L", "-m", "0", "-s", "4",
               "--foreground=#{INK}", "--background=ffffff", "-o", file, repo(name))
   abort "qrencode failed for #{name}" unless ok
 end
