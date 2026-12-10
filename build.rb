@@ -3,7 +3,8 @@
 #
 #   ruby build.rb
 #
-# Needs the `qrencode` program for the QR codes.
+# Needs the `qrencode` program for the QR codes. The icons on the cards
+# are read from assets/.
 
 require "yaml"
 require "cgi"
@@ -11,7 +12,8 @@ require "fileutils"
 
 ROOT   = __dir__
 GROUPS = YAML.load_file(File.join(ROOT, "gems.yml"))
-INK    = "1d1823"
+INK    = "111015"  # QR codes: dark modules on a light tile, so every
+PAPER  = "f6f4f9"  # scanner can read them on the dark page
 
 def h(text)
   CGI.escapeHTML(text)
@@ -26,21 +28,53 @@ def repo(name)
   "https://github.com/rubyworks/#{name}"
 end
 
-def qr(name)
+# The project's own site, or nil when gems.yml says `home: false`.
+def home(name, entry)
+  "https://rubyworks.github.io/#{name}/" unless entry["home"] == false
+end
+
+# Reads an icon from assets/ for use inline, so it takes the link's colour.
+def icon(path)
+  svg   = File.read(File.join(ROOT, "assets", path))
+  box   = svg[/viewBox="([^"]+)"/, 1]
+  inner = svg[/<svg[^>]*>(.*)<\/svg>/m, 1].gsub(/\s+/, " ").gsub(/ fill="#[0-9a-fA-F]+"/, "").strip
+  %(<svg viewBox="#{box}" fill="currentColor" aria-hidden="true">#{inner}</svg>)
+end
+
+ICONS = {
+  home:     icon("home.svg"),
+  github:   icon("github.svg"),
+  rubygems: icon("rubygems/rubygems_logo.svg")
+}
+
+def qr(name, url)
   file = File.join(ROOT, "qr", "#{name}.svg")
-  ok = system("qrencode", "-t", "SVG", "--svg-path", "-l", "L", "-m", "0", "-s", "4",
-              "--foreground=#{INK}", "--background=ffffff", "-o", file, repo(name))
+  ok = system("qrencode", "-t", "SVG", "--svg-path", "-l", "L", "-m", "2", "-s", "4",
+              "--foreground=#{INK}", "--background=#{PAPER}", "-o", file, url)
   abort "qrencode failed for #{name}" unless ok
 end
 
-NUMBERS = %w[zero one two three four five six seven eight nine ten] +
-          %w[eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen]
-TENS    = %w[_ _ twenty thirty forty fifty sixty seventy eighty ninety]
+# Each group's colour. The names are the `stone` values in gems.yml.
+STONES = {
+  "ruby"     => "#f2496b",
+  "sapphire" => "#5b8cff",
+  "emerald"  => "#2fbf84",
+  "amethyst" => "#a978f0",
+  "topaz"    => "#f58a3d"
+}
 
-def words(n)
-  return NUMBERS[n] if n < 20
-  return n.to_s if n > 99
-  [TENS[n / 10], (NUMBERS[n % 10] if n % 10 > 0)].compact.join("-")
+# A cut gem: the colour, with lighter crown facets and a darker pavilion.
+def gem(color, css = "gem")
+  <<~SVG.gsub(/\n\s*/, "")
+    <svg class="#{css}" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M9 4h14l7 8-14 17L2 12z" fill="#{color}"/>
+      <path d="M9 4h14l-3 8h-8z" fill="#fff" fill-opacity=".42"/>
+      <path d="M2 12l7-8 3 8z" fill="#fff" fill-opacity=".24"/>
+      <path d="M23 4l7 8H20z" fill="#fff" fill-opacity=".14"/>
+      <path d="M2 12h10l4 17z" fill="#fff" fill-opacity=".1"/>
+      <path d="M20 12h10L16 29z" fill="#000" fill-opacity=".22"/>
+    </svg>
+  SVG
 end
 
 STYLE = <<~CSS
@@ -52,13 +86,12 @@ STYLE = <<~CSS
   }
 
   :root {
-    --ground: #f3f2f7;
-    --card: #ffffff;
-    --edge: #dfdce7;
-    --ink: #1d1823;
-    --quiet: #5d566b;
-    --ruby: #b0123f;
-    --chip: #f1eff6;
+    --ground: #111015;
+    --card: #1b1a21;
+    --edge: #2e2c37;
+    --ink: #f6f4f9;
+    --quiet: #aaa5b6;
+    --ruby: #f2496b;
   }
 
   * { box-sizing: border-box; }
@@ -80,7 +113,7 @@ STYLE = <<~CSS
 
   a { color: var(--ruby); text-underline-offset: 0.18em; }
   a:focus-visible, code[tabindex]:focus-visible {
-    outline: 2px solid var(--ruby);
+    outline: 2px solid var(--stone, var(--ruby));
     outline-offset: 3px;
     border-radius: 3px;
   }
@@ -92,7 +125,33 @@ STYLE = <<~CSS
 
   header { padding: clamp(3rem, 8vw, 6rem) 0 clamp(1.5rem, 4vw, 3rem); }
 
-  .mark { width: 3.5rem; height: 3.5rem; }
+  .mark { width: 4.75rem; height: 4.75rem; }
+
+  nav { padding: 0 0 clamp(1.5rem, 4vw, 3rem); }
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem clamp(1rem, 3vw, 2.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--quiet);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  nav a:hover { color: var(--stone); }
+  nav .gem { width: 2.75rem; height: 2.75rem; }
 
   h1 {
     margin: 0.75rem 0 0;
@@ -109,7 +168,9 @@ STYLE = <<~CSS
     color: var(--quiet);
   }
 
-  section { padding: clamp(1.75rem, 4vw, 3rem) 0; }
+  section { padding: clamp(2rem, 5vw, 3.5rem) 0; }
+
+  section > .gem { display: block; width: 2.25rem; height: 2.25rem; margin: 0 auto 0.6rem; }
 
   h2 {
     margin: 0;
@@ -137,6 +198,7 @@ STYLE = <<~CSS
     padding: 1.25rem;
     background: var(--card);
     border: 1px solid var(--edge);
+    border-top: 4px solid var(--stone);
     border-radius: 10px;
     text-align: left;
   }
@@ -159,28 +221,28 @@ STYLE = <<~CSS
   }
 
   h3 a { color: var(--ink); text-decoration: none; }
-  h3 a:hover { color: var(--ruby); text-decoration: underline; }
+  h3 a:hover { color: var(--stone); text-decoration: underline; }
 
   .card p { margin: 0.4rem 0 0; color: var(--quiet); font-size: 0.95rem; }
   .card p code { color: var(--ink); }
 
   .qr { flex: none; display: block; line-height: 0; }
-  .qr img { display: block; width: 4.25rem; height: 4.25rem; }
+  .qr img { display: block; width: 4.25rem; height: 4.25rem; border-radius: 4px; }
 
   .install {
     display: block;
     margin: 1rem 0 0;
-    padding: 0.5rem 0.7rem;
-    background: var(--chip);
-    border-radius: 6px;
-    color: var(--ink);
-    white-space: nowrap;
-    overflow-x: auto;
+    color: var(--stone);
+    font-weight: 700;
+    overflow-wrap: anywhere;
     user-select: all;
   }
 
-  .links { margin: 0.75rem 0 0; font-size: 0.9rem; }
-  .links a + a { margin-left: 1rem; }
+  .card .links { display: flex; gap: 0.9rem; margin: 0.9rem 0 0; }
+  .links a { display: block; color: var(--quiet); line-height: 0; }
+  .links a:hover { color: var(--stone); }
+  .links svg { display: block; width: 1.4rem; height: 1.4rem; }
+  .links a:last-child svg { width: 1.56rem; height: 1.56rem; margin: -0.08rem; }
 
   footer {
     padding: 2rem 0 4rem;
@@ -188,11 +250,15 @@ STYLE = <<~CSS
     font-size: 0.9rem;
   }
 
-  footer p { max-width: 40em; margin: 0 auto 0.5rem; }
+  footer p { margin: 0 0 0.5rem; }
+  footer a { color: var(--ink); }
+  footer a:hover { color: var(--ruby); }
 CSS
 
+# The Rubyworks logo, above the title and in the browser tab. Its facet
+# lines are cut in the page's own colour.
 MARK = <<~SVG.strip
-  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#b0123f"/><path d="M9 4l7 8 7-8M2 12h28M16 12v17" stroke="#f3f2f7" stroke-width="1.4" fill="none"/></svg>
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14l7 8-14 17L2 12z" fill="#b0123f"/><path d="M9 4l7 8 7-8M2 12h28M16 12v17" stroke="#111015" stroke-width="1.4" fill="none"/></svg>
 SVG
 
 ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E" \
@@ -222,21 +288,30 @@ def page(title, body)
   HTML
 end
 
+def link(url, kind, label)
+  %(<a href="#{url}" title="#{h(label)}" aria-label="#{h(label)}">#{ICONS[kind]}</a>)
+end
+
 def card(name, entry)
-  entry = { "about" => entry } if entry.is_a?(String)
   title = entry["title"] || name.capitalize
-  description = entry["about"]
+  site  = home(name, entry)
+  main  = site || repo(name)
+  where = site ? "home page" : "GitHub repository"
+  links = []
+  links << link(site, :home, "#{title} home page") if site
+  links << link(repo(name), :github, "#{title} on GitHub")
+  links << link("https://rubygems.org/gems/#{name}", :rubygems, "#{title} on RubyGems")
   <<~HTML
     <li class="card">
       <div class="top">
         <div>
-          <h3><a href="#{repo(name)}">#{h(title)}</a></h3>
-          <p>#{prose(description)}</p>
+          <h3><a href="#{main}">#{h(title)}</a></h3>
+          <p>#{prose(entry["about"])}</p>
         </div>
-        <a class="qr" href="#{repo(name)}" title="#{h(title)} on GitHub"><img src="/qr/#{name}.svg" width="68" height="68" alt="QR code for #{h(title)} on GitHub" loading="lazy"></a>
+        <a class="qr" href="#{main}" title="#{h(title)} #{where}"><img src="/qr/#{name}.svg" width="68" height="68" alt="QR code for the #{h(title)} #{where}" loading="lazy"></a>
       </div>
       <code class="install" tabindex="0">gem install #{h(name)}</code>
-      <p class="links"><a href="#{repo(name)}">GitHub</a><a href="https://rubygems.org/gems/#{name}">RubyGems</a></p>
+      <p class="links">#{links.join}</p>
     </li>
   HTML
 end
@@ -248,11 +323,13 @@ FileUtils.mkdir_p(File.join(ROOT, "qr"))
 
 sections = GROUPS.map do |group|
   cards = group["gems"].map do |name, entry|
-    qr(name)
+    entry = { "about" => entry } if entry.is_a?(String)
+    qr(name, home(name, entry) || repo(name))
     card(name, entry)
   end
   <<~HTML
-    <section>
+    <section id="#{group["stone"]}" style="--stone: #{STONES.fetch(group["stone"])}">
+      #{gem(STONES.fetch(group["stone"]))}
       <h2>#{h(group["group"])}</h2>
       <p class="blurb">#{h(group["about"])}</p>
       <ul class="cards">
@@ -262,12 +339,19 @@ sections = GROUPS.map do |group|
   HTML
 end
 
+menu = GROUPS.map do |group|
+  stone = group["stone"]
+  %(<li><a href="##{stone}" style="--stone: #{STONES.fetch(stone)}">#{gem(STONES.fetch(stone))}#{h(group["short"])}</a></li>)
+end
+
 index = page("Rubyworks", <<~HTML)
   <header>
     #{MARK}
     <h1>Rubyworks</h1>
-    <p class="about">Open-source Ruby gems by Thomas Sawyer and contributors. #{words(count).capitalize} libraries, some first written for Ruby 1.8 and still maintained.</p>
+    <p class="about">Open-source Ruby gems by Thomas Sawyer and contributors. Some were first written for Ruby 1.8, and all are still maintained.</p>
   </header>
+
+  <nav aria-label="Groups"><ul>#{menu.join}</ul></nav>
 
   <main>
 

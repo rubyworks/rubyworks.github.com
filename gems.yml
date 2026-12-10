@@ -2,9 +2,15 @@
 #
 #   ruby build.rb
 #
+# Each group has a `short` name for the row of gems at the top, and a
+# `stone` that sets its colour (see STONES in build.rb).
+#
 # A card's title is the gem's name capitalized, unless a `title` is given.
+# Its home page is https://rubyworks.github.io/NAME/, unless `home: false`.
 #
 - group: Core extensions and data
+  short: Core
+  stone: ruby
   about: More methods for Ruby's own classes, and a few classes it doesn't have.
   gems:
     facets: Hundreds of extra methods for String, Array, Hash and the rest of the core, each loadable on its own.
@@ -13,7 +19,9 @@
       title: PQueue
       about: A priority queue in pure Ruby.
     radix: Convert numbers to and from any base.
-    roman: Roman numerals as a class.
+    roman:
+      about: Roman numerals as a class.
+      home: false
     vanunits:
       title: VanUnits
       about: "Units of measure as methods: `1.mile.to(km)`. Peter Vanbroekhoven's units system."
@@ -21,6 +29,8 @@
     platypus: Type casting, method overloading and pseudo-types.
 
 - group: Ways of writing Ruby
+  short: Language
+  stone: sapphire
   about: Experiments with the language itself.
   gems:
     cuts: Aspect-oriented programming with cuts, transparent subclasses that wrap a class's methods.
@@ -36,10 +46,14 @@
       about: Gives the top-level object the module methods it lacks.
 
 - group: Testing
+  short: Testing
+  stone: emerald
   about: A test harness built from small parts that work together or alone.
   gems:
     rubytest: "The harness: anything that responds to `call` is a test."
-    spectrum: Test cases, specifications and features for Rubytest.
+    spectrum:
+      about: Test cases, specifications and features for Rubytest.
+      home: false
     lemon: Unit tests arranged by class and method.
     qed:
       title: QED
@@ -51,7 +65,9 @@
     brass:
       title: BRASS
       about: The bare assertion standard the other frameworks share.
-    be: Expectations in the `should be` style.
+    be:
+      about: Expectations in the `should be` style.
+      home: false
     tapout: Reads TAP-Y and TAP-J test output and reports it in a format you choose.
     minitap: TAP-Y and TAP-J output for Minitest.
     rspec-ontap:
@@ -59,6 +75,8 @@
       about: TAP-Y and TAP-J output for RSpec.
 
 - group: Command line
+  short: Shell
+  stone: amethyst
   about: For programs that run in a terminal.
   gems:
     ansi:
@@ -67,10 +85,13 @@
     clik:
       title: CLIK
       about: Command-line options in a few lines, with `Kernel#cli`.
+      home: false
     executable: Turns any class into a command-line interface.
     ratch: Shell-style batch scripts in Ruby.
 
 - group: Documentation and releases
+  short: Docs
+  stone: topaz
   about: Tools for looking after a project.
   gems:
     dnote:
